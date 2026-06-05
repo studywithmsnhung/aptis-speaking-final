@@ -1,0 +1,3106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aptis Speaking - Ôn tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg: #faf8f3;
+  --bg-card: #ffffff;
+  --bg-soft: #f3efe6;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --ink-mute: #8a8579;
+  --accent: #c8553d;
+  --accent-soft: #e8b4a8;
+  --accent-bg: #fdf0ec;
+  --line: #e8e2d3;
+  --line-strong: #d4cdb8;
+  --gold: #b8923a;
+  --green: #5a7a4f;
+  --green-bg: #eef3eb;
+  --blue: #4a6c8c;
+  --blue-bg: #eaf0f5;
+  --purple: #7a5a8c;
+  --purple-bg: #f1ebf5;
+  --shadow: 0 1px 2px rgba(26,26,26,0.04), 0 4px 12px rgba(26,26,26,0.03);
+  --shadow-hover: 0 4px 8px rgba(26,26,26,0.06), 0 12px 24px rgba(26,26,26,0.05);
+  --radius: 6px;
+  --radius-lg: 12px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  font-size:15px;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== HEADER ===== */
+.site-header{
+  border-bottom:1px solid var(--line);
+  background:var(--bg);
+  position:sticky;
+  top:0;
+  z-index:100;
+  backdrop-filter:blur(8px);
+  background:rgba(250,248,243,0.92);
+}
+.header-inner{
+  max-width:1200px;
+  margin:0 auto;
+  padding:18px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+}
+.brand-title{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:22px;
+  letter-spacing:-0.02em;
+}
+.brand-subtitle{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--ink-mute);
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+}
+
+/* ===== TIMER (fixed floating) ===== */
+.timer-widget{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 14px;
+  background:var(--bg-card);
+  border:1px solid var(--line-strong);
+  border-radius:30px;
+  box-shadow:var(--shadow);
+}
+.timer-display{
+  font-family:'JetBrains Mono',monospace;
+  font-size:18px;
+  font-weight:500;
+  min-width:55px;
+  text-align:center;
+  color:var(--ink);
+}
+.timer-display.running{color:var(--accent);}
+.timer-display.warn{color:var(--gold);animation:pulse 0.8s ease-in-out infinite;}
+@keyframes pulse{50%{opacity:0.45;}}
+.timer-btn{
+  border:none;
+  background:var(--ink);
+  color:var(--bg);
+  width:30px;height:30px;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:13px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:all 0.15s;
+}
+.timer-btn:hover{background:var(--accent);}
+.timer-btn.reset{background:transparent;color:var(--ink-mute);border:1px solid var(--line-strong);}
+.timer-btn.reset:hover{background:var(--bg-soft);color:var(--ink);}
+.timer-presets{display:flex;gap:4px;flex-wrap:wrap;}
+.preset-btn{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  padding:4px 9px;
+  background:transparent;
+  border:1px solid var(--line-strong);
+  border-radius:20px;
+  color:var(--ink-soft);
+  cursor:pointer;
+  transition:all 0.15s;
+}
+.preset-btn:hover{border-color:var(--accent);color:var(--accent);}
+.preset-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+/* ===== TABS ===== */
+.tabs-nav{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 24px;
+  display:flex;
+  gap:0;
+  border-bottom:1px solid var(--line);
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.tabs-nav::-webkit-scrollbar{display:none;}
+.tab-btn{
+  background:transparent;
+  border:none;
+  padding:16px 20px;
+  font-family:'Inter',sans-serif;
+  font-size:13px;
+  font-weight:500;
+  color:var(--ink-mute);
+  cursor:pointer;
+  position:relative;
+  white-space:nowrap;
+  transition:color 0.2s;
+  letter-spacing:0.02em;
+}
+.tab-btn:hover{color:var(--ink);}
+.tab-btn.active{color:var(--ink);}
+.tab-btn.active::after{
+  content:'';
+  position:absolute;
+  bottom:-1px;left:20px;right:20px;
+  height:2px;background:var(--accent);
+}
+.tab-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  color:var(--ink-mute);
+  margin-right:6px;
+}
+
+/* ===== MAIN ===== */
+main{
+  max-width:1200px;
+  margin:0 auto;
+  padding:40px 24px 80px;
+}
+.tab-content{display:none;animation:fadeIn 0.35s ease;}
+.tab-content.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ===== TYPOGRAPHY ===== */
+.page-eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.15em;
+  color:var(--accent);
+  margin-bottom:8px;
+}
+h1.page-title{
+  font-family:'Fraunces',serif;
+  font-weight:500;
+  font-size:42px;
+  line-height:1.1;
+  letter-spacing:-0.03em;
+  margin-bottom:14px;
+}
+.page-lede{
+  font-size:17px;
+  color:var(--ink-soft);
+  max-width:680px;
+  margin-bottom:40px;
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:400;
+}
+h2.section-title{
+  font-family:'Fraunces',serif;
+  font-weight:500;
+  font-size:28px;
+  letter-spacing:-0.02em;
+  margin:48px 0 18px;
+  display:flex;align-items:center;gap:14px;
+}
+h2.section-title::before{
+  content:'';
+  width:24px;height:1px;
+  background:var(--accent);
+}
+h3.sub-title{
+  font-family:'Fraunces',serif;
+  font-weight:500;
+  font-size:20px;
+  letter-spacing:-0.01em;
+  margin:24px 0 12px;
+}
+h4{
+  font-family:'Inter',sans-serif;
+  font-weight:600;
+  font-size:14px;
+  margin:18px 0 10px;
+  color:var(--ink);
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+}
+p{margin-bottom:12px;color:var(--ink-soft);}
+strong{color:var(--ink);font-weight:600;}
+em{color:var(--accent);font-style:normal;font-weight:500;}
+
+/* ===== CARDS ===== */
+.card{
+  background:var(--bg-card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:28px;
+  margin-bottom:20px;
+  box-shadow:var(--shadow);
+}
+.card-tight{padding:20px;}
+
+/* Overview cards grid */
+.overview-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+  margin-bottom:32px;
+}
+.part-card{
+  background:var(--bg-card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:24px;
+  position:relative;
+  overflow:hidden;
+  transition:all 0.2s;
+}
+.part-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:var(--accent-soft);}
+.part-card::before{
+  content:'';
+  position:absolute;top:0;left:0;
+  width:100%;height:3px;
+  background:var(--accent);
+}
+.part-card .num{
+  font-family:'Fraunces',serif;
+  font-size:48px;
+  font-weight:500;
+  color:var(--accent);
+  line-height:1;
+  letter-spacing:-0.04em;
+}
+.part-card .label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--ink-mute);
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  margin-top:6px;
+}
+.part-card .desc{
+  font-size:14px;
+  color:var(--ink-soft);
+  margin-top:14px;
+  line-height:1.5;
+}
+.part-card .time-tag{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  padding:3px 8px;
+  background:var(--accent-bg);
+  color:var(--accent);
+  border-radius:4px;
+  margin-top:12px;
+}
+
+/* ===== CRITERIA ===== */
+.criteria-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:12px;
+  margin-top:16px;
+}
+.criteria-item{
+  padding:16px;
+  background:var(--bg-soft);
+  border-radius:var(--radius);
+  border-left:3px solid var(--accent);
+}
+.criteria-item .num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--accent);
+  font-weight:500;
+}
+.criteria-item .name{
+  font-weight:600;
+  font-size:14px;
+  margin-top:4px;
+  color:var(--ink);
+}
+
+/* ===== PMK GROUPS ===== */
+.pmk-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:16px;
+}
+.pmk-group{
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  background:var(--bg-card);
+}
+.pmk-group .group-header{
+  padding:16px 20px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.pmk-group.physical .group-header{background:var(--green-bg);}
+.pmk-group.mental .group-header{background:var(--blue-bg);}
+.pmk-group.knowledge .group-header{background:var(--purple-bg);}
+.pmk-group.basic .group-header{background:var(--accent-bg);}
+.group-icon{
+  font-family:'Fraunces',serif;
+  font-size:24px;
+  font-weight:500;
+}
+.pmk-group.physical .group-icon{color:var(--green);}
+.pmk-group.mental .group-icon{color:var(--blue);}
+.pmk-group.knowledge .group-icon{color:var(--purple);}
+.pmk-group.basic .group-icon{color:var(--accent);}
+.group-name{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:18px;
+  letter-spacing:-0.01em;
+}
+.group-sub{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  color:var(--ink-mute);
+  letter-spacing:0.1em;
+  margin-top:2px;
+}
+.pmk-list{
+  list-style:none;
+  padding:14px 20px;
+}
+.pmk-list li{
+  padding:8px 0;
+  border-bottom:1px dashed var(--line);
+  font-size:14px;
+  color:var(--ink-soft);
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+}
+.pmk-list li:last-child{border-bottom:none;}
+.pmk-list .pmk-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--ink-mute);
+  min-width:22px;
+  margin-top:3px;
+}
+.pmk-sub-group{
+  margin-top:10px;
+  padding-top:10px;
+  border-top:2px solid var(--line);
+}
+.pmk-sub-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  color:var(--accent);
+  letter-spacing:0.1em;
+  padding:8px 0 4px;
+  font-weight:500;
+}
+
+/* ===== STRUCTURE BUILDER (Show steps) ===== */
+.template-block{
+  background:var(--bg-card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:0;
+  margin:18px 0;
+  overflow:hidden;
+}
+.template-header{
+  padding:16px 22px;
+  background:var(--bg-soft);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.template-title{
+  font-family:'Fraunces',serif;
+  font-weight:500;
+  font-size:18px;
+  letter-spacing:-0.01em;
+}
+.template-controls{display:flex;gap:8px;flex-wrap:wrap;}
+.ctrl-btn{
+  font-family:'Inter',sans-serif;
+  font-size:12px;
+  padding:6px 12px;
+  background:var(--bg-card);
+  border:1px solid var(--line-strong);
+  border-radius:20px;
+  color:var(--ink-soft);
+  cursor:pointer;
+  transition:all 0.15s;
+}
+.ctrl-btn:hover{border-color:var(--ink);color:var(--ink);}
+.ctrl-btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);}
+.ctrl-btn.primary:hover{background:var(--accent);border-color:var(--accent);}
+.template-body{padding:20px 22px;}
+
+.step{
+  margin-bottom:14px;
+  border-left:2px solid var(--line);
+  padding-left:18px;
+  position:relative;
+  transition:all 0.3s;
+}
+.step.hidden{display:none;}
+.step-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:var(--accent);
+  font-weight:500;
+  margin-bottom:4px;
+}
+.step-content{
+  font-size:15px;
+  line-height:1.65;
+  color:var(--ink);
+}
+.step-content .vn{
+  display:block;
+  font-size:13px;
+  color:var(--ink-mute);
+  font-style:italic;
+  margin-top:2px;
+}
+.step-en{
+  background:var(--bg-soft);
+  padding:12px 14px;
+  border-radius:var(--radius);
+  margin-top:6px;
+  font-family:'Fraunces',serif;
+  font-size:15.5px;
+  line-height:1.55;
+  color:var(--ink);
+}
+
+/* ===== SAMPLE TOGGLE ===== */
+.sample-block{
+  margin-top:14px;
+  border:1px dashed var(--line-strong);
+  border-radius:var(--radius);
+  overflow:hidden;
+}
+.sample-toggle{
+  width:100%;
+  padding:12px 16px;
+  background:var(--bg-soft);
+  border:none;
+  text-align:left;
+  cursor:pointer;
+  font-family:'Inter',sans-serif;
+  font-size:13px;
+  font-weight:500;
+  color:var(--ink);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  transition:background 0.15s;
+}
+.sample-toggle:hover{background:var(--line);}
+.sample-toggle .toggle-icon{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  color:var(--accent);
+  transition:transform 0.2s;
+}
+.sample-toggle.open .toggle-icon{transform:rotate(45deg);}
+.sample-content{
+  display:none;
+  padding:16px 18px;
+  background:#fffdf7;
+  font-family:'Fraunces',serif;
+  font-size:15px;
+  line-height:1.7;
+  color:var(--ink);
+  border-top:1px dashed var(--line-strong);
+}
+.sample-content.open{display:block;animation:fadeIn 0.25s;}
+.sample-content .highlight{
+  background:linear-gradient(transparent 60%, #fff4a3 60%);
+  padding:0 2px;
+}
+
+/* ===== ADJECTIVE TABLE ===== */
+.adj-table-wrapper{
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  background:var(--bg-card);
+}
+.adj-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:14px;
+  min-width:720px;
+}
+.adj-table th{
+  text-align:left;
+  padding:14px 16px;
+  background:var(--bg-soft);
+  font-family:'Inter',sans-serif;
+  font-weight:600;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+  color:var(--ink);
+  border-bottom:1px solid var(--line-strong);
+  white-space:nowrap;
+}
+.adj-table td{
+  padding:14px 16px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+  line-height:1.5;
+}
+.adj-table tr:last-child td{border-bottom:none;}
+.adj-table tr:hover td{background:#fdfaf2;}
+.adj-basic{
+  font-weight:600;
+  color:var(--ink);
+  font-family:'Fraunces',serif;
+  font-size:16px;
+}
+.adj-vn{
+  color:var(--ink-mute);
+  font-style:italic;
+  font-size:13px;
+}
+.adj-syn{color:var(--green);font-weight:500;}
+.adj-para{
+  color:var(--ink-soft);
+  font-family:'Fraunces',serif;
+  font-size:14px;
+  line-height:1.55;
+  font-style:italic;
+}
+.adj-para .num{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  color:var(--accent);
+  margin-right:4px;
+  font-style:normal;
+}
+.adj-ant{color:var(--accent);font-weight:500;}
+.adj-cat{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  padding:2px 8px;
+  border-radius:4px;
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+}
+.cat-positive{background:var(--green-bg);color:var(--green);}
+.cat-negative{background:var(--accent-bg);color:var(--accent);}
+.cat-neutral{background:var(--blue-bg);color:var(--blue);}
+
+/* ===== STORY TOPICS ===== */
+.story-tabs{
+  display:flex;
+  gap:4px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+.story-tab{
+  font-family:'Inter',sans-serif;
+  font-size:12px;
+  padding:8px 14px;
+  background:var(--bg-card);
+  border:1px solid var(--line-strong);
+  border-radius:20px;
+  color:var(--ink-soft);
+  cursor:pointer;
+  transition:all 0.15s;
+  white-space:nowrap;
+}
+.story-tab:hover{border-color:var(--ink);color:var(--ink);}
+.story-tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink);}
+.story-panel{display:none;}
+.story-panel.active{display:block;animation:fadeIn 0.25s;}
+.story-prompts{
+  background:var(--accent-bg);
+  border-radius:var(--radius);
+  padding:12px 16px;
+  margin-bottom:16px;
+  font-size:13px;
+  color:var(--ink-soft);
+  font-style:italic;
+  border-left:3px solid var(--accent);
+}
+
+.numbered-list{
+  list-style:none;
+  counter-reset:item;
+  padding:0;
+}
+.numbered-list li{
+  counter-increment:item;
+  padding:10px 0 10px 38px;
+  position:relative;
+  border-bottom:1px dashed var(--line);
+  font-size:14.5px;
+  line-height:1.55;
+  color:var(--ink);
+}
+.numbered-list li:last-child{border-bottom:none;}
+.numbered-list li::before{
+  content:counter(item);
+  position:absolute;left:0;top:10px;
+  width:26px;height:26px;
+  border:1px solid var(--accent);
+  color:var(--accent);
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  font-weight:500;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* ===== CHECKLIST ===== */
+.checklist-section{
+  margin-top:40px;
+  padding:24px;
+  background:var(--bg-soft);
+  border-radius:var(--radius-lg);
+}
+.checklist-section h3{margin-bottom:14px;}
+.check-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:8px 0;
+  cursor:pointer;
+  user-select:none;
+}
+.check-item input{
+  width:16px;height:16px;
+  accent-color:var(--accent);
+  cursor:pointer;
+}
+.check-item label{
+  font-size:14px;
+  color:var(--ink-soft);
+  cursor:pointer;
+}
+.check-item input:checked + label{
+  color:var(--ink-mute);
+  text-decoration:line-through;
+}
+
+/* ===== NOTES ===== */
+.notes-box{
+  margin-top:16px;
+}
+.notes-box textarea{
+  width:100%;
+  min-height:90px;
+  padding:12px 14px;
+  border:1px solid var(--line-strong);
+  border-radius:var(--radius);
+  font-family:'Inter',sans-serif;
+  font-size:14px;
+  background:var(--bg-card);
+  color:var(--ink);
+  resize:vertical;
+  outline:none;
+  transition:border-color 0.15s;
+}
+.notes-box textarea:focus{border-color:var(--accent);}
+
+/* ===== CALLOUT ===== */
+.callout{
+  padding:16px 20px;
+  background:var(--accent-bg);
+  border-left:3px solid var(--accent);
+  border-radius:var(--radius);
+  margin:16px 0;
+  font-size:14px;
+  color:var(--ink-soft);
+}
+.callout strong{color:var(--accent);}
+
+.tip-callout{
+  background:#fff8e6;
+  border-left-color:var(--gold);
+}
+.tip-callout strong{color:var(--gold);}
+
+/* ===== SYNONYM PHRASES ===== */
+.syn-row{
+  display:grid;
+  grid-template-columns:minmax(180px,1fr) 14px 2fr;
+  gap:12px;
+  padding:10px 0;
+  border-bottom:1px dashed var(--line);
+  align-items:center;
+}
+.syn-row:last-child{border-bottom:none;}
+.syn-from{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:500;
+  color:var(--ink);
+}
+.syn-arrow{
+  font-family:'JetBrains Mono',monospace;
+  color:var(--accent);
+  font-size:13px;
+}
+.syn-to{
+  color:var(--ink-soft);
+  font-size:14px;
+  line-height:1.55;
+}
+
+/* ===== ENHANCED SAMPLE DISPLAY ===== */
+.sample-content{
+  padding:0 !important;
+  background:#fffdf7;
+}
+.sample-content.open{padding:0 !important;}
+.sample-q{
+  padding:14px 18px;
+  background:linear-gradient(to right, var(--accent-bg), transparent);
+  border-bottom:1px solid var(--line);
+  font-family:'Fraunces',serif;
+  font-size:14.5px;
+  color:var(--ink);
+}
+.sample-q .q-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:var(--accent);
+  font-weight:600;
+  margin-right:8px;
+}
+.sample-part{
+  padding:14px 18px;
+  border-bottom:1px dashed var(--line);
+  display:grid;
+  grid-template-columns:60px 1fr;
+  gap:14px;
+  align-items:start;
+}
+.sample-part:last-child{border-bottom:none;}
+.sample-part .part-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:#fff;
+  background:var(--accent);
+  padding:5px 8px;
+  border-radius:4px;
+  text-align:center;
+  line-height:1.2;
+  white-space:nowrap;
+}
+.sample-part.tag-mid .part-tag{background:var(--blue);}
+.sample-part.tag-end .part-tag{background:var(--green);}
+.sample-part .part-text{
+  font-family:'Fraunces',serif;
+  font-size:15px;
+  line-height:1.65;
+  color:var(--ink);
+}
+.sample-part .part-text b{
+  background:linear-gradient(transparent 60%, #ffe88a 60%);
+  font-weight:600;
+  padding:0 3px;
+  color:var(--ink);
+}
+.sample-part .part-text .ckey{
+  color:var(--accent);
+  font-weight:600;
+  font-style:normal;
+}
+
+/* PMK MINI inside templates */
+.pmk-mini{
+  margin-top:14px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:var(--bg-card);
+}
+.pmk-mini-header{
+  padding:10px 14px;
+  background:var(--bg-soft);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+  user-select:none;
+  font-size:12px;
+  font-weight:600;
+  font-family:'Inter',sans-serif;
+  color:var(--ink);
+  transition:background 0.15s;
+}
+.pmk-mini-header:hover{background:var(--line);}
+.pmk-mini-header .icon{
+  font-family:'JetBrains Mono',monospace;
+  font-size:14px;
+  color:var(--accent);
+  transition:transform 0.2s;
+}
+.pmk-mini-header.open .icon{transform:rotate(45deg);}
+.pmk-mini-label{display:flex;align-items:center;gap:8px;}
+.pmk-mini-label::before{
+  content:'PMK';
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  padding:2px 6px;
+  background:var(--accent);
+  color:#fff;
+  border-radius:3px;
+  letter-spacing:0.05em;
+}
+.pmk-mini-body{
+  display:none;
+  padding:14px;
+  background:#fcfaf4;
+}
+.pmk-mini-body.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;animation:fadeIn 0.25s;}
+.pmk-mini-col h5{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  margin-bottom:6px;
+  font-weight:600;
+}
+.pmk-mini-col.physical h5{color:var(--green);}
+.pmk-mini-col.mental h5{color:var(--blue);}
+.pmk-mini-col.knowledge h5{color:var(--purple);}
+.pmk-mini-col ul{
+  list-style:none;
+  padding:0;
+}
+.pmk-mini-col li{
+  font-size:12.5px;
+  line-height:1.45;
+  padding:3px 0 3px 12px;
+  position:relative;
+  color:var(--ink-soft);
+}
+.pmk-mini-col li::before{
+  content:'·';
+  position:absolute;
+  left:2px;
+  color:var(--accent);
+  font-weight:bold;
+}
+
+/* SUMMARY TAB — accordion */
+.summary-intro{
+  background:linear-gradient(135deg, var(--accent-bg), #fff8e6);
+  padding:24px 28px;
+  border-radius:var(--radius-lg);
+  margin-bottom:32px;
+  border:1px solid var(--accent-soft);
+}
+.summary-intro h3{
+  font-family:'Fraunces',serif;
+  font-size:20px;
+  margin-bottom:8px;
+}
+
+.summary-section{
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  margin-bottom:14px;
+  background:var(--bg-card);
+  overflow:hidden;
+}
+.summary-section-head{
+  padding:18px 22px;
+  background:var(--bg-soft);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+  user-select:none;
+  transition:background 0.15s;
+  gap:14px;
+}
+.summary-section-head:hover{background:var(--line);}
+.summary-section-head .head-left{display:flex;align-items:center;gap:14px;flex:1;min-width:0;}
+.summary-section-head .head-num{
+  font-family:'Fraunces',serif;
+  font-size:32px;
+  font-weight:500;
+  color:var(--accent);
+  line-height:1;
+  letter-spacing:-0.02em;
+  min-width:42px;
+}
+.summary-section-head .head-titles{flex:1;min-width:0;}
+.summary-section-head .head-title{
+  font-family:'Fraunces',serif;
+  font-size:18px;
+  font-weight:600;
+  color:var(--ink);
+  letter-spacing:-0.01em;
+}
+.summary-section-head .head-sub{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:var(--ink-mute);
+  margin-top:3px;
+}
+.summary-section-head .head-toggle{
+  font-family:'JetBrains Mono',monospace;
+  font-size:18px;
+  color:var(--accent);
+  transition:transform 0.2s;
+  flex-shrink:0;
+}
+.summary-section-head.open .head-toggle{transform:rotate(45deg);}
+.summary-section-body{
+  display:none;
+  padding:24px 22px;
+  border-top:1px solid var(--line);
+}
+.summary-section-body.open{display:block;animation:fadeIn 0.3s;}
+
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;
+  padding:30px 24px;
+  color:var(--ink-mute);
+  font-size:12px;
+  font-family:'JetBrains Mono',monospace;
+  border-top:1px solid var(--line);
+  margin-top:60px;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width:768px){
+  .header-inner{padding:14px 16px;}
+  .brand-title{font-size:18px;}
+  .brand-subtitle{display:none;}
+  .timer-widget{padding:6px 10px;gap:8px;}
+  .timer-display{font-size:15px;min-width:48px;}
+  .preset-btn{font-size:10px;padding:3px 7px;}
+  .tabs-nav{padding:0 12px;}
+  .tab-btn{padding:14px 14px;font-size:12px;}
+  main{padding:24px 16px 60px;}
+  h1.page-title{font-size:30px;}
+  h2.section-title{font-size:22px;margin:32px 0 14px;}
+  h3.sub-title{font-size:17px;}
+  .page-lede{font-size:15px;}
+  .card{padding:20px;}
+  .part-card .num{font-size:36px;}
+  .template-header{padding:14px 16px;}
+  .template-body{padding:16px;}
+  .pmk-grid{grid-template-columns:1fr;}
+  .overview-grid{grid-template-columns:1fr;}
+  .syn-row{grid-template-columns:1fr;gap:4px;}
+  .syn-arrow{display:none;}
+  .syn-from::after{content:' →';color:var(--accent);}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-title">Aptis · Speaking</span>
+      <span class="brand-subtitle">Study Guide</span>
+    </div>
+    <div class="timer-widget" id="timerWidget">
+      <div class="timer-presets">
+        <button class="preset-btn" data-sec="30">30s</button>
+        <button class="preset-btn" data-sec="45">45s</button>
+        <button class="preset-btn" data-sec="60">1m</button>
+        <button class="preset-btn" data-sec="120">2m</button>
+      </div>
+      <div class="timer-display" id="timerDisplay">00:00</div>
+      <button class="timer-btn" id="timerStart" title="Start/Pause">▶</button>
+      <button class="timer-btn reset" id="timerReset" title="Reset">↺</button>
+    </div>
+  </div>
+  <nav class="tabs-nav">
+    <button class="tab-btn active" data-tab="overview"><span class="tab-num">01</span>Tổng quan</button>
+    <button class="tab-btn" data-tab="part1"><span class="tab-num">02</span>Part 1</button>
+    <button class="tab-btn" data-tab="part2"><span class="tab-num">03</span>Part 2</button>
+    <button class="tab-btn" data-tab="part3"><span class="tab-num">04</span>Part 3</button>
+    <button class="tab-btn" data-tab="part4"><span class="tab-num">05</span>Part 4</button>
+    <button class="tab-btn" data-tab="adj"><span class="tab-num">06</span>Tính từ</button>
+    <button class="tab-btn" data-tab="summary"><span class="tab-num">07</span>Tổng hợp</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ TAB 1: OVERVIEW ============ -->
+<section class="tab-content active" id="tab-overview">
+  <div class="page-eyebrow">Tab 01 — Tổng quan</div>
+  <h1 class="page-title">Aptis Speaking<br>trong 12 phút.</h1>
+  <p class="page-lede">Bốn phần, mười hai câu hỏi, độ khó tăng dần — một bản đồ ngắn gọn để định hướng toàn bộ kỳ thi nói.</p>
+
+  <h2 class="section-title">Cấu trúc bài thi</h2>
+  <div class="overview-grid">
+    <div class="part-card">
+      <div class="num">01</div>
+      <div class="label">Part 1 · Personal Info</div>
+      <p class="desc">3 câu hỏi về thông tin cá nhân — khởi động nhẹ nhàng.</p>
+      <span class="time-tag">30s / câu</span>
+    </div>
+    <div class="part-card">
+      <div class="num">02</div>
+      <div class="label">Part 2 · Describe + Discuss</div>
+      <p class="desc">Câu 1 miêu tả 1 tranh, câu 2-3 trả lời câu hỏi liên quan.</p>
+      <span class="time-tag">45s / câu</span>
+    </div>
+    <div class="part-card">
+      <div class="num">03</div>
+      <div class="label">Part 3 · Compare + Discuss</div>
+      <p class="desc">Câu 1 so sánh 2 tranh, câu 2-3 trả lời câu hỏi liên quan.</p>
+      <span class="time-tag">45s / câu</span>
+    </div>
+    <div class="part-card">
+      <div class="num">04</div>
+      <div class="label">Part 4 · Story / Topic</div>
+      <p class="desc">Kể chuyện (90%) hoặc thảo luận chủ đề (10%). Có 1 phút chuẩn bị.</p>
+      <span class="time-tag">1' prep + 2' nói</span>
+    </div>
+  </div>
+
+  <h2 class="section-title">Tiêu chí chấm điểm</h2>
+  <div class="card">
+    <p>Năm tiêu chí được giám khảo dùng để đánh giá phần thi nói:</p>
+    <div class="criteria-list">
+      <div class="criteria-item">
+        <div class="num">01</div>
+        <div class="name">Task fulfilment</div>
+        <p style="font-size:12px;margin-top:4px;color:var(--ink-mute);">Topic relevance</p>
+      </div>
+      <div class="criteria-item">
+        <div class="num">02</div>
+        <div class="name">Grammatical range &amp; accuracy</div>
+      </div>
+      <div class="criteria-item">
+        <div class="num">03</div>
+        <div class="name">Vocabulary range &amp; accuracy</div>
+      </div>
+      <div class="criteria-item">
+        <div class="num">04</div>
+        <div class="name">Pronunciation</div>
+      </div>
+      <div class="criteria-item">
+        <div class="num">05</div>
+        <div class="name">Fluency</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Cụm từ đồng nghĩa — Cơ bản → Nâng cao</h2>
+  <div class="card">
+    <h4>1 · It helps me</h4>
+    <div class="syn-row">
+      <div class="syn-from">It helps me</div>
+      <div class="syn-arrow">→</div>
+      <div class="syn-to">It allows me / It enables me + to V<br>It gives me the opportunity to V<br>It is the chance for me to V</div>
+    </div>
+
+    <h4 style="margin-top:24px;">2 · After a busy day</h4>
+    <div class="syn-row">
+      <div class="syn-from">After a busy day</div>
+      <div class="syn-arrow">→</div>
+      <div class="syn-to">a day of hard work · a hectic day</div>
+    </div>
+
+    <h4 style="margin-top:24px;">3 · Every day</h4>
+    <div class="syn-row">
+      <div class="syn-from">Every day</div>
+      <div class="syn-arrow">→</div>
+      <div class="syn-to">on a daily basis</div>
+    </div>
+
+    <h4 style="margin-top:24px;">4 · In my free time</h4>
+    <div class="syn-row">
+      <div class="syn-from">In my free time</div>
+      <div class="syn-arrow">→</div>
+      <div class="syn-to">in my spare time</div>
+    </div>
+
+    <h4 style="margin-top:24px;">5 · For example</h4>
+    <div class="syn-row">
+      <div class="syn-from">For example</div>
+      <div class="syn-arrow">→</div>
+      <div class="syn-to">for instance · to be more specific, ___</div>
+    </div>
+
+    <h4 style="margin-top:24px;">6 · Connectors bổ sung ý</h4>
+    <div class="syn-row">
+      <div class="syn-from">And / Also</div>
+      <div class="syn-arrow">→</div>
+      <div class="syn-to">Furthermore · Moreover · Additionally · In addition</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Bảng PMK — Lý do trả lời</h2>
+  <p style="margin-bottom:18px;">Ba nhóm lý do chính dùng cho phần R &amp; E (Reason &amp; Example) trong cấu trúc ARE. Áp dụng cho Part 1, Part 2, Part 3 và phần topic của Part 4.</p>
+
+  <div class="pmk-grid">
+    <div class="pmk-group physical">
+      <div class="group-header">
+        <div class="group-icon">P</div>
+        <div>
+          <div class="group-name">Physical Health</div>
+          <div class="group-sub">Sức khỏe thể chất</div>
+        </div>
+      </div>
+      <ul class="pmk-list">
+        <li><span class="pmk-num">01</span>It is good for my physical health</li>
+        <li><span class="pmk-num">02</span>It can help me keep fit and stay healthy</li>
+        <li><span class="pmk-num">03</span>Be in good state of health</li>
+        <li><span class="pmk-num">04</span>Strengthen my immune system</li>
+        <li><span class="pmk-num">05</span>Develop better physical fitness</li>
+        <li><span class="pmk-num">06</span>Burn fat and calories</li>
+      </ul>
+    </div>
+
+    <div class="pmk-group mental">
+      <div class="group-header">
+        <div class="group-icon">M</div>
+        <div>
+          <div class="group-name">Mental Health</div>
+          <div class="group-sub">Sức khỏe tinh thần</div>
+        </div>
+      </div>
+      <ul class="pmk-list">
+        <li><span class="pmk-num">00</span>It is beneficial for my mental health</li>
+        <div class="pmk-sub-label">Một mình</div>
+        <li><span class="pmk-num">a</span>It helps me feel relaxed</li>
+        <li><span class="pmk-num">b</span>It makes me feel refreshed and peaceful</li>
+        <li><span class="pmk-num">c</span>I can reduce stress / makes me feel relaxed and comfortable</li>
+        <li><span class="pmk-num">d</span>I can feel happy after a day of hard work</li>
+        <li><span class="pmk-num">e</span>Chill out</li>
+        <li><span class="pmk-num">f</span>Take a rest</li>
+        <li><span class="pmk-num">g</span>Recharge my batteries</li>
+        <li><span class="pmk-num">h</span>Elevate my mood</li>
+        <li><span class="pmk-num">i</span>Boost my energy</li>
+        <div class="pmk-sub-label">Nhiều mình (xã giao)</div>
+        <li><span class="pmk-num">a</span>It can give me the opportunity to make new friends</li>
+        <li><span class="pmk-num">b</span>I can have a good time with them</li>
+        <li><span class="pmk-num">c</span>Strengthen bonds with friends and family</li>
+        <li><span class="pmk-num">d</span>Broaden my social network / social circle</li>
+        <li><span class="pmk-num">e</span>Have a better social life</li>
+        <li><span class="pmk-num">f</span>Enrich my social life</li>
+        <li><span class="pmk-num">g</span>Enhance my overall well-being</li>
+      </ul>
+    </div>
+
+    <div class="pmk-group knowledge">
+      <div class="group-header">
+        <div class="group-icon">K</div>
+        <div>
+          <div class="group-name">Knowledge</div>
+          <div class="group-sub">Kiến thức</div>
+        </div>
+      </div>
+      <ul class="pmk-list">
+        <li><span class="pmk-num">01</span>I can increase / expand my knowledge</li>
+        <li><span class="pmk-num">02</span>I can learn new things</li>
+        <li><span class="pmk-num">03</span>I can broaden my horizons (and perspectives about the world)</li>
+        <li><span class="pmk-num">04</span>Obtain a deeper understanding of ___</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout tip-callout" style="margin-top:24px;">
+    <strong>Mẹo dùng PMK:</strong> Mỗi câu trả lời nên đan xen 1-2 ý từ các nhóm khác nhau (ví dụ: 1 ý Physical + 1 ý Mental + 1 ví dụ) để có vocabulary range đa dạng — tiêu chí chấm số 3.
+  </div>
+
+  <div class="checklist-section">
+    <h3 class="sub-title" style="margin-top:0;">Checklist ôn tập</h3>
+    <p style="font-size:13px;color:var(--ink-mute);margin-bottom:12px;">Tự động lưu vào trình duyệt.</p>
+    <div class="check-item"><input type="checkbox" id="chk-overview-1"><label for="chk-overview-1">Đã thuộc cấu trúc 4 phần và thời gian từng phần</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-overview-2"><label for="chk-overview-2">Đã nắm 5 tiêu chí chấm điểm</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-overview-3"><label for="chk-overview-3">Đã học thuộc các cụm paraphrase cơ bản</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-overview-4"><label for="chk-overview-4">Đã thuộc nhóm Physical Health (PMK)</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-overview-5"><label for="chk-overview-5">Đã thuộc nhóm Mental Health (PMK)</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-overview-6"><label for="chk-overview-6">Đã thuộc nhóm Knowledge (PMK)</label></div>
+  </div>
+</section>
+
+<!-- ============ TAB 2: PART 1 ============ -->
+<section class="tab-content" id="tab-part1">
+  <div class="page-eyebrow">Tab 02 — Part 1</div>
+  <h1 class="page-title">Personal information.<br>30 giây / câu.</h1>
+  <p class="page-lede">Ba câu hỏi về bản thân — khởi động bằng cấu trúc đơn giản nhưng đầy đủ ý.</p>
+
+  <h2 class="section-title">Dạng 1 · Chi tiết (Wh-/Yes-no questions)</h2>
+  <p>Áp dụng cho các câu hỏi cụ thể có từ để hỏi (What, When, Where, How…) hoặc Yes/No.</p>
+
+  <div class="template-block">
+    <div class="template-header">
+      <div>
+        <div class="template-title">Cấu trúc <em>A - R - E</em></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-mute);margin-top:2px;">Answer · Reason · Example</div>
+      </div>
+      <div class="template-controls">
+        <button class="ctrl-btn step-show" data-target="t-p1d1">Hiện từng bước</button>
+        <button class="ctrl-btn show-all" data-target="t-p1d1">Hiện hết</button>
+        <button class="ctrl-btn hide-all" data-target="t-p1d1">Ẩn hết</button>
+      </div>
+    </div>
+    <div class="template-body" id="t-p1d1">
+      <div class="step hidden">
+        <div class="step-label">A — Answer</div>
+        <div class="step-content">Trực tiếp trả lời câu hỏi.</div>
+      </div>
+      <div class="step hidden">
+        <div class="step-label">R — Reason</div>
+        <div class="step-content">Nêu lý do, áp dụng cấu trúc từ <strong>bảng PMK</strong> (Physical / Mental / Knowledge).</div>
+      </div>
+      <div class="step hidden">
+        <div class="step-label">E — Example</div>
+        <div class="step-content">Đưa ví dụ cụ thể bằng <em>For example / For instance / To be more specific</em>.</div>
+      </div>
+
+      <div class="sample-block">
+        <button class="sample-toggle">
+          <span>📝 Xem ví dụ mẫu</span>
+          <span class="toggle-icon">+</span>
+        </button>
+        <div class="sample-content">
+          <div class="sample-q"><span class="q-label">Q</span>What do you usually do in your free time?</div>
+          <div class="sample-part">
+            <div class="part-tag">A<br>Answer</div>
+            <div class="part-text">In my <b>spare time</b>, I usually <b>go jogging</b> in the park near my house.</div>
+          </div>
+          <div class="sample-part tag-mid">
+            <div class="part-tag">R<br>Reason</div>
+            <div class="part-text">I love this activity because it <b>gives me the opportunity to recharge my batteries</b> after a <b>hectic day</b>. Moreover, it helps me <b>keep fit and strengthen my immune system</b>.</div>
+          </div>
+          <div class="sample-part tag-end">
+            <div class="part-tag">E<br>Example</div>
+            <div class="part-text"><b>To be more specific</b>, I often run for about 30 minutes every evening, and after that I feel <b>refreshed and peaceful</b>.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PMK MINI -->
+      <div class="pmk-mini">
+        <div class="pmk-mini-header">
+          <div class="pmk-mini-label">Sử dụng lý do PMK</div>
+          <span class="icon">+</span>
+        </div>
+        <div class="pmk-mini-body">
+          <div class="pmk-mini-col physical">
+            <h5>P · Physical</h5>
+            <ul>
+              <li>Keep fit and stay healthy</li>
+              <li>Strengthen my immune system</li>
+              <li>Burn fat and calories</li>
+              <li>Develop better physical fitness</li>
+            </ul>
+          </div>
+          <div class="pmk-mini-col mental">
+            <h5>M · Mental</h5>
+            <ul>
+              <li>Recharge my batteries</li>
+              <li>Reduce stress / feel refreshed</li>
+              <li>Elevate my mood / boost energy</li>
+              <li>Strengthen bonds with friends</li>
+              <li>Broaden my social network</li>
+            </ul>
+          </div>
+          <div class="pmk-mini-col knowledge">
+            <h5>K · Knowledge</h5>
+            <ul>
+              <li>Expand my knowledge</li>
+              <li>Broaden my horizons</li>
+              <li>Obtain deeper understanding</li>
+              <li>Learn new things</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Dạng 2 · Chung chung (<em>Tell me about ___</em>)</h2>
+  <p>Áp dụng khi đề bài yêu cầu nói chung chung về một thứ gì đó.</p>
+
+  <div class="template-block">
+    <div class="template-header">
+      <div>
+        <div class="template-title">Cấu trúc <em>N - Adj - V</em></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-mute);margin-top:2px;">Noun · Adjective · Verb</div>
+      </div>
+      <div class="template-controls">
+        <button class="ctrl-btn step-show" data-target="t-p1d2">Hiện từng bước</button>
+        <button class="ctrl-btn show-all" data-target="t-p1d2">Hiện hết</button>
+        <button class="ctrl-btn hide-all" data-target="t-p1d2">Ẩn hết</button>
+      </div>
+    </div>
+    <div class="template-body" id="t-p1d2">
+      <div class="step hidden">
+        <div class="step-label">N — Noun</div>
+        <div class="step-content">Cái đó là gì? Định nghĩa hoặc giới thiệu đối tượng.</div>
+      </div>
+      <div class="step hidden">
+        <div class="step-label">Adj — Adjective</div>
+        <div class="step-content">Cái đó như thế nào? Dùng tính từ miêu tả (xem <strong>Tab Tính từ</strong>).</div>
+      </div>
+      <div class="step hidden">
+        <div class="step-label">V — Verb</div>
+        <div class="step-content">Bạn thường làm/dùng nó theo cách thức thế nào?</div>
+      </div>
+
+      <div class="sample-block">
+        <button class="sample-toggle">
+          <span>📝 Xem ví dụ mẫu</span>
+          <span class="toggle-icon">+</span>
+        </button>
+        <div class="sample-content">
+          <div class="sample-q"><span class="q-label">Q</span>Tell me about your favourite restaurant.</div>
+          <div class="sample-part">
+            <div class="part-tag">N<br>Noun</div>
+            <div class="part-text">My favourite restaurant is called <b>Pho Thin</b>. It is a small <b>Vietnamese restaurant</b> located in the <b>heart of my city</b>.</div>
+          </div>
+          <div class="sample-part tag-mid">
+            <div class="part-tag">Adj<br>Adject.</div>
+            <div class="part-text">It is <b>incredibly popular</b> and <b>well-known</b> among locals. The food is <b>mouth-watering</b>, and the prices are <b>surprisingly affordable</b>.</div>
+          </div>
+          <div class="sample-part tag-end">
+            <div class="part-tag">V<br>Verb</div>
+            <div class="part-text">I usually go there on weekends with my family. We often order a bowl of beef pho and chat together — it's a wonderful way to <b>recharge my batteries</b>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip-callout">
+    <strong>Quản lý thời gian 30s:</strong> Khoảng 3-4 câu là vừa. Đừng cố nhồi nhét — nói trôi chảy, dùng paraphrase nâng cao quan trọng hơn nói dài.
+  </div>
+
+  <div class="checklist-section">
+    <h3 class="sub-title" style="margin-top:0;">Checklist Part 1</h3>
+    <div class="check-item"><input type="checkbox" id="chk-p1-1"><label for="chk-p1-1">Thuộc cấu trúc A-R-E</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-p1-2"><label for="chk-p1-2">Thuộc cấu trúc N-Adj-V</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-p1-3"><label for="chk-p1-3">Đã luyện với đồng hồ 30s</label></div>
+  </div>
+
+  <div class="notes-box">
+    <h4>📓 Ghi chú của bạn</h4>
+    <textarea data-note="part1" placeholder="Ghi lại câu hỏi bạn đã luyện, lỗi sai, từ vựng mới..."></textarea>
+  </div>
+</section>
+
+<!-- ============ TAB 3: PART 2 ============ -->
+<section class="tab-content" id="tab-part2">
+  <div class="page-eyebrow">Tab 03 — Part 2</div>
+  <h1 class="page-title">Describe + Discuss.<br>45 giây / câu.</h1>
+  <p class="page-lede">Câu 1 miêu tả một bức tranh. Câu 2-3 trả lời các câu hỏi liên quan đến chủ đề.</p>
+
+  <h2 class="section-title">Câu 1 · Miêu tả tranh</h2>
+
+  <div class="template-block">
+    <div class="template-header">
+      <div>
+        <div class="template-title">Cấu trúc <em>Mở - Thân - Kết</em></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-mute);margin-top:2px;">Intro · Body (People + Background) · Conclusion</div>
+      </div>
+      <div class="template-controls">
+        <button class="ctrl-btn step-show" data-target="t-p2-desc">Hiện từng bước</button>
+        <button class="ctrl-btn show-all" data-target="t-p2-desc">Hiện hết</button>
+        <button class="ctrl-btn hide-all" data-target="t-p2-desc">Ẩn hết</button>
+      </div>
+    </div>
+    <div class="template-body" id="t-p2-desc">
+      <div class="step hidden">
+        <div class="step-label">Mở bài</div>
+        <div class="step-en">In this picture, I can see people V-ing.</div>
+      </div>
+
+      <div class="step hidden">
+        <div class="step-label">Thân bài · Con người</div>
+        <div class="step-en">
+          a) There are ___ people in the picture.<br>
+          b) S/he looks young / old / middle-aged. Maybe he/she is in his/her ___ (twenties, thirties...).<br>
+          c) S/he is wearing casual / formal clothes. They look nice on him/her.<br>
+          d) He/she is V-ing (hành động).<br>
+          e) Judging from his/her facial expression, I suppose he/she is feeling ___ (cảm xúc).
+        </div>
+      </div>
+
+      <div class="step hidden">
+        <div class="step-label">Thân bài · Background</div>
+        <div class="step-en">
+          a) In the background of the picture, I can see a lot of things, such as…<br>
+          b) I guess the weather is hot / cold / pleasant.
+        </div>
+      </div>
+
+      <div class="step hidden">
+        <div class="step-label">Kết bài</div>
+        <div class="step-en">All in all, I think it is a lovely picture that I really enjoy looking at.</div>
+      </div>
+
+      <div class="sample-block">
+        <button class="sample-toggle">
+          <span>📝 Xem ví dụ áp dụng (tranh: gia đình ăn tối)</span>
+          <span class="toggle-icon">+</span>
+        </button>
+        <div class="sample-content">
+          <div class="sample-part">
+            <div class="part-tag">Mở</div>
+            <div class="part-text"><b>In this picture, I can see</b> people <b>having dinner together</b>.</div>
+          </div>
+          <div class="sample-part tag-mid">
+            <div class="part-tag">Thân<br>Người</div>
+            <div class="part-text"><b>There are four people</b> in the picture — they look like a family. The parents are <b>in their forties</b>, while the children seem to be <b>in their early teens</b>. Everyone is <b>wearing casual clothes</b>, which look nice on them. They are <b>eating, talking and laughing</b>. <b>Judging from their facial expressions</b>, I suppose they are feeling <b>extremely happy and relaxed</b>.</div>
+          </div>
+          <div class="sample-part tag-mid">
+            <div class="part-tag">Thân<br>Cảnh</div>
+            <div class="part-text"><b>In the background</b>, I can see a lot of things, such as <b>a wooden table full of delicious dishes</b>, <b>a warm light hanging from the ceiling</b>, and <b>some plants in the corner</b>. I guess the weather is <b>pleasant</b>.</div>
+          </div>
+          <div class="sample-part tag-end">
+            <div class="part-tag">Kết</div>
+            <div class="part-text"><b>All in all</b>, I think it is a <b>lovely picture</b> that I really <b>enjoy looking at</b>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Câu 2-3 · Câu hỏi bổ sung</h2>
+  <p>Trả lời theo cấu trúc <strong>A - R - E</strong>, sử dụng lý do từ bảng <strong>PMK</strong> (xem Tab Tổng quan).</p>
+
+  <div class="template-block">
+    <div class="template-header">
+      <div>
+        <div class="template-title">Cấu trúc <em>A - R - E</em> + PMK</div>
+      </div>
+      <div class="template-controls">
+        <button class="ctrl-btn step-show" data-target="t-p2-qa">Hiện từng bước</button>
+        <button class="ctrl-btn show-all" data-target="t-p2-qa">Hiện hết</button>
+        <button class="ctrl-btn hide-all" data-target="t-p2-qa">Ẩn hết</button>
+      </div>
+    </div>
+    <div class="template-body" id="t-p2-qa">
+      <div class="step hidden">
+        <div class="step-label">A — Answer</div>
+        <div class="step-content">Trực tiếp trả lời câu hỏi.</div>
+      </div>
+      <div class="step hidden">
+        <div class="step-label">R — Reason</div>
+        <div class="step-content">Lý do theo bảng PMK (Physical / Mental / Knowledge).</div>
+      </div>
+      <div class="step hidden">
+        <div class="step-label">E — Example</div>
+        <div class="step-content">Ví dụ cụ thể, dùng <em>For example / For instance / To be more specific</em>.</div>
+      </div>
+
+      <div class="sample-block">
+        <button class="sample-toggle">
+          <span>📝 Xem ví dụ mẫu</span>
+          <span class="toggle-icon">+</span>
+        </button>
+        <div class="sample-content">
+          <div class="sample-q"><span class="q-label">Q</span>Do you enjoy having dinner with your family?</div>
+          <div class="sample-part">
+            <div class="part-tag">A<br>Answer</div>
+            <div class="part-text"><b>Absolutely yes</b>, having dinner with my family is one of my <b>favourite parts</b> of the day.</div>
+          </div>
+          <div class="sample-part tag-mid">
+            <div class="part-tag">R<br>Reason</div>
+            <div class="part-text">It <b>gives me the opportunity to</b> <b>strengthen bonds with</b> my loved ones. After <b>a hectic day</b> at work, sharing a meal together helps me <b>feel refreshed and peaceful</b>, and it really <b>enhances my overall well-being</b>.</div>
+          </div>
+          <div class="sample-part tag-end">
+            <div class="part-tag">E<br>Example</div>
+            <div class="part-text"><b>For instance</b>, every evening we sit around the table, share stories about our day, and laugh together — those moments make me feel truly happy.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PMK MINI -->
+      <div class="pmk-mini">
+        <div class="pmk-mini-header">
+          <div class="pmk-mini-label">Sử dụng lý do PMK</div>
+          <span class="icon">+</span>
+        </div>
+        <div class="pmk-mini-body">
+          <div class="pmk-mini-col physical">
+            <h5>P · Physical</h5>
+            <ul>
+              <li>Keep fit and stay healthy</li>
+              <li>Strengthen my immune system</li>
+              <li>Burn fat and calories</li>
+              <li>Develop better physical fitness</li>
+            </ul>
+          </div>
+          <div class="pmk-mini-col mental">
+            <h5>M · Mental</h5>
+            <ul>
+              <li>Recharge my batteries</li>
+              <li>Reduce stress / feel refreshed</li>
+              <li>Elevate my mood / boost energy</li>
+              <li>Strengthen bonds with friends</li>
+              <li>Broaden my social network</li>
+            </ul>
+          </div>
+          <div class="pmk-mini-col knowledge">
+            <h5>K · Knowledge</h5>
+            <ul>
+              <li>Expand my knowledge</li>
+              <li>Broaden my horizons</li>
+              <li>Obtain deeper understanding</li>
+              <li>Learn new things</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Lưu ý cho 45s:</strong> Câu 1 (miêu tả tranh) cần khoảng 5-7 câu. Câu 2-3 (Q&amp;A) khoảng 4-5 câu. Tránh nói "ờ", "ừm" — dùng filler tiếng Anh như <em>well, you know, let me think…</em>
+  </div>
+
+  <div class="checklist-section">
+    <h3 class="sub-title" style="margin-top:0;">Checklist Part 2</h3>
+    <div class="check-item"><input type="checkbox" id="chk-p2-1"><label for="chk-p2-1">Thuộc 5 câu miêu tả con người</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-p2-2"><label for="chk-p2-2">Thuộc 2 câu miêu tả background</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-p2-3"><label for="chk-p2-3">Thuộc câu mở/kết bài</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-p2-4"><label for="chk-p2-4">Đã luyện 5+ tranh khác nhau</label></div>
+  </div>
+
+  <div class="notes-box">
+    <h4>📓 Ghi chú của bạn</h4>
+    <textarea data-note="part2" placeholder="Ghi lại từ vựng miêu tả tranh, hành động, cảm xúc..."></textarea>
+  </div>
+</section>
+
+<!-- ============ TAB 4: PART 3 ============ -->
+<section class="tab-content" id="tab-part3">
+  <div class="page-eyebrow">Tab 04 — Part 3</div>
+  <h1 class="page-title">Compare + Discuss.<br>45 giây / câu.</h1>
+  <p class="page-lede">Câu 1 so sánh hai bức tranh. Câu 2-3 thảo luận chủ đề liên quan.</p>
+
+  <h2 class="section-title">Câu 1 · So sánh hai tranh</h2>
+
+  <div class="template-block">
+    <div class="template-header">
+      <div>
+        <div class="template-title">Cấu trúc <em>Mở - Giống - Khác - Kết</em></div>
+      </div>
+      <div class="template-controls">
+        <button class="ctrl-btn step-show" data-target="t-p3-comp">Hiện từng bước</button>
+        <button class="ctrl-btn show-all" data-target="t-p3-comp">Hiện hết</button>
+        <button class="ctrl-btn hide-all" data-target="t-p3-comp">Ẩn hết</button>
+      </div>
+    </div>
+    <div class="template-body" id="t-p3-comp">
+      <div class="step hidden">
+        <div class="step-label">Mở bài</div>
+        <div class="step-en">The two pictures show people (relaxing / studying / working / eating) in different places.</div>
+      </div>
+
+      <div class="step hidden">
+        <div class="step-label">Điểm giống</div>
+        <div class="step-en">
+          Both pictures share several things in common.<br>
+          Both look lively with gorgeous colours.<br>
+          The people in both pictures seem to be ___.
+        </div>
+      </div>
+
+      <div class="step hidden">
+        <div class="step-label">Điểm khác · Đối tượng</div>
+        <div class="step-en">
+          There are still some clear differences between the two.<br>
+          First of all, let's talk about the number and age of the people.<br>
+          In the first picture, ___, whereas in the second picture, ___.
+        </div>
+      </div>
+
+      <div class="step hidden">
+        <div class="step-label">Điểm khác · Địa điểm</div>
+        <div class="step-en">
+          Secondly, the two pictures were taken in different places.<br>
+          I suppose the first one was taken in ___, and the second was taken in ___.
+        </div>
+      </div>
+
+      <div class="step hidden">
+        <div class="step-label">Điểm khác · Hành động</div>
+        <div class="step-en">
+          The actions of the people are also completely different.<br>
+          The first picture shows people V-ing, but the second shows people V-ing.
+        </div>
+      </div>
+
+      <div class="step hidden">
+        <div class="step-label">Kết bài</div>
+        <div class="step-en">All in all, despite a few differences, both pictures share the same lively atmosphere, and I really enjoy looking at them.</div>
+      </div>
+
+      <div class="sample-block">
+        <button class="sample-toggle">
+          <span>📝 Xem ví dụ áp dụng (tranh: học ở nhà vs học ở thư viện)</span>
+          <span class="toggle-icon">+</span>
+        </button>
+        <div class="sample-content">
+          <div class="sample-part">
+            <div class="part-tag">Mở</div>
+            <div class="part-text"><b>The two pictures show</b> people <b>studying in different places</b>.</div>
+          </div>
+          <div class="sample-part tag-mid">
+            <div class="part-tag">Giống</div>
+            <div class="part-text"><b>Both pictures share several things in common</b>. <b>Both look lively with gorgeous colours</b>, and the people in both seem to be <b>focused and hard-working</b>.</div>
+          </div>
+          <div class="sample-part tag-mid">
+            <div class="part-tag">Khác<br>Người</div>
+            <div class="part-text"><b>There are still some clear differences</b> between the two. <b>First of all</b>, let's talk about the number and age of the people. <b>In the first picture</b>, there is only <b>one young man, probably in his twenties</b>, <b>whereas in the second picture</b>, there are <b>many students of different ages</b>.</div>
+          </div>
+          <div class="sample-part tag-mid">
+            <div class="part-tag">Khác<br>Nơi</div>
+            <div class="part-text"><b>Secondly</b>, the two pictures were taken in different places. I suppose the first one was taken in <b>a cosy bedroom at home</b>, and the second was taken in <b>a modern public library</b>.</div>
+          </div>
+          <div class="sample-part tag-mid">
+            <div class="part-tag">Khác<br>HĐ</div>
+            <div class="part-text"><b>The actions of the people are also completely different</b>. The first picture shows a person <b>reading on a laptop</b>, but the second shows people <b>writing notes and discussing in small groups</b>.</div>
+          </div>
+          <div class="sample-part tag-end">
+            <div class="part-tag">Kết</div>
+            <div class="part-text"><b>All in all</b>, despite a few differences, both pictures share <b>the same lively atmosphere</b>, and I really enjoy looking at them.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Câu 2-3 · Câu hỏi bổ sung</h2>
+  <p>Tương tự Part 2 — dùng cấu trúc <strong>A - R - E</strong> kết hợp <strong>PMK</strong>.</p>
+
+  <div class="template-block">
+    <div class="template-header">
+      <div>
+        <div class="template-title">Cấu trúc <em>A - R - E</em> + PMK</div>
+      </div>
+      <div class="template-controls">
+        <button class="ctrl-btn step-show" data-target="t-p3-qa">Hiện từng bước</button>
+        <button class="ctrl-btn show-all" data-target="t-p3-qa">Hiện hết</button>
+        <button class="ctrl-btn hide-all" data-target="t-p3-qa">Ẩn hết</button>
+      </div>
+    </div>
+    <div class="template-body" id="t-p3-qa">
+      <div class="step hidden">
+        <div class="step-label">A — Answer</div>
+        <div class="step-content">Trực tiếp trả lời câu hỏi.</div>
+      </div>
+      <div class="step hidden">
+        <div class="step-label">R — Reason</div>
+        <div class="step-content">Lý do theo bảng PMK.</div>
+      </div>
+      <div class="step hidden">
+        <div class="step-label">E — Example</div>
+        <div class="step-content">Ví dụ cụ thể bằng <em>For example / For instance</em>.</div>
+      </div>
+
+      <div class="sample-block">
+        <button class="sample-toggle">
+          <span>📝 Xem ví dụ mẫu</span>
+          <span class="toggle-icon">+</span>
+        </button>
+        <div class="sample-content">
+          <div class="sample-q"><span class="q-label">Q</span>Do you prefer studying at home or in a library?</div>
+          <div class="sample-part">
+            <div class="part-tag">A<br>Answer</div>
+            <div class="part-text">Personally, I <b>prefer studying in a public library</b> rather than at home.</div>
+          </div>
+          <div class="sample-part tag-mid">
+            <div class="part-tag">R<br>Reason</div>
+            <div class="part-text">A library offers <b>a quiet and peaceful atmosphere</b>, which allows me to <b>concentrate fully</b>. Moreover, being surrounded by other learners <b>boosts my energy</b> and helps me <b>broaden my horizons</b> by exchanging ideas with them.</div>
+          </div>
+          <div class="sample-part tag-end">
+            <div class="part-tag">E<br>Example</div>
+            <div class="part-text"><b>For instance</b>, last week I spent the whole afternoon at the city library and finished a chapter in just two hours — something I could never do at home.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PMK MINI -->
+      <div class="pmk-mini">
+        <div class="pmk-mini-header">
+          <div class="pmk-mini-label">Sử dụng lý do PMK</div>
+          <span class="icon">+</span>
+        </div>
+        <div class="pmk-mini-body">
+          <div class="pmk-mini-col physical">
+            <h5>P · Physical</h5>
+            <ul>
+              <li>Keep fit and stay healthy</li>
+              <li>Strengthen my immune system</li>
+              <li>Burn fat and calories</li>
+              <li>Develop better physical fitness</li>
+            </ul>
+          </div>
+          <div class="pmk-mini-col mental">
+            <h5>M · Mental</h5>
+            <ul>
+              <li>Recharge my batteries</li>
+              <li>Reduce stress / feel refreshed</li>
+              <li>Elevate my mood / boost energy</li>
+              <li>Strengthen bonds with friends</li>
+              <li>Broaden my social network</li>
+            </ul>
+          </div>
+          <div class="pmk-mini-col knowledge">
+            <h5>K · Knowledge</h5>
+            <ul>
+              <li>Expand my knowledge</li>
+              <li>Broaden my horizons</li>
+              <li>Obtain deeper understanding</li>
+              <li>Learn new things</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip-callout">
+    <strong>3 trục so sánh chính:</strong> số lượng/độ tuổi người · địa điểm · hành động. Học thuộc 3 trục này để không bao giờ "bí" khi gặp tranh lạ.
+  </div>
+
+  <div class="checklist-section">
+    <h3 class="sub-title" style="margin-top:0;">Checklist Part 3</h3>
+    <div class="check-item"><input type="checkbox" id="chk-p3-1"><label for="chk-p3-1">Thuộc câu mở bài so sánh</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-p3-2"><label for="chk-p3-2">Thuộc 3 trục khác biệt (đối tượng/địa điểm/hành động)</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-p3-3"><label for="chk-p3-3">Thuộc câu nói điểm giống nhau</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-p3-4"><label for="chk-p3-4">Đã luyện 5+ cặp tranh</label></div>
+  </div>
+
+  <div class="notes-box">
+    <h4>📓 Ghi chú của bạn</h4>
+    <textarea data-note="part3" placeholder="Ghi lại các cặp tranh đã luyện và từ vựng so sánh..."></textarea>
+  </div>
+</section>
+
+<!-- ============ TAB 5: PART 4 ============ -->
+<section class="tab-content" id="tab-part4">
+  <div class="page-eyebrow">Tab 05 — Part 4</div>
+  <h1 class="page-title">Storytelling / Topic.<br>1' chuẩn bị · 2' nói.</h1>
+  <p class="page-lede">90% là dạng kể chuyện, 10% là dạng chủ đề. Phần khó nhất — nhưng cũng dễ "đóng khung" nhất nếu thuộc story templates.</p>
+
+  <h2 class="section-title">Dạng A · Kể chuyện</h2>
+  <p>Câu kể chuyện ≈ 1 phút 15 giây · Câu hỏi 2-3 ≈ 45 giây mỗi câu.</p>
+
+  <div class="template-block">
+    <div class="template-header">
+      <div>
+        <div class="template-title">Cấu trúc kể chuyện <em>Mở - Thân - Kết</em></div>
+      </div>
+      <div class="template-controls">
+        <button class="ctrl-btn step-show" data-target="t-p4-story">Hiện từng bước</button>
+        <button class="ctrl-btn show-all" data-target="t-p4-story">Hiện hết</button>
+        <button class="ctrl-btn hide-all" data-target="t-p4-story">Ẩn hết</button>
+      </div>
+    </div>
+    <div class="template-body" id="t-p4-story">
+      <div class="step hidden">
+        <div class="step-label">Mở bài</div>
+        <div class="step-en">
+          Over the course of my life, I have experienced numerous moments when ___. Each of them has left me with unique emotions and meaningful lessons. However, there is one time that was so memorable that I will never forget it.<br><br>
+          Let me tell you about it.
+        </div>
+      </div>
+
+      <div class="step hidden">
+        <div class="step-label">Thân bài · Bối cảnh</div>
+        <div class="step-en">As far as I can remember, it was about ___ years ago when I was a student. (Và chúng tôi cần làm việc gì đó.)</div>
+      </div>
+
+      <div class="step hidden">
+        <div class="step-label">Thân bài · Cảm xúc</div>
+        <div class="step-en">To be honest, I felt [cảm xúc] when ___.</div>
+      </div>
+
+      <div class="step hidden">
+        <div class="step-label">Thân bài · Sự việc</div>
+        <div class="step-content">
+          Trả lời 5 câu hỏi: <em>When - Where - What - Who - How</em><br>
+          (+ thêm tình tiết drama hoá để hấp dẫn hơn).
+        </div>
+      </div>
+
+      <div class="step hidden">
+        <div class="step-label">Kết bài</div>
+        <div class="step-en">
+          I have no idea why this happened to me; maybe it was a chance for me to become a better person.<br><br>
+          For other people, this experience is just a drop in the ocean, but for me, this is so special that I will never forget.
+        </div>
+      </div>
+
+      <div class="sample-block">
+        <button class="sample-toggle">
+          <span>📝 Xem ví dụ áp dụng (đề: Tell me about a time when you were in a hurry)</span>
+          <span class="toggle-icon">+</span>
+        </button>
+        <div class="sample-content">
+          <div class="sample-part">
+            <div class="part-tag">Mở</div>
+            <div class="part-text"><b>Over the course of my life, I have experienced numerous moments when</b> I had to do things in a rush. Each of them has left me with <b>unique emotions and meaningful lessons</b>. <b>However, there is one time that was so memorable that I will never forget it</b>. Let me tell you about it.</div>
+          </div>
+          <div class="sample-part tag-mid">
+            <div class="part-tag">Bối<br>cảnh</div>
+            <div class="part-text"><b>As far as I can remember, it was about three years ago when I was a student</b>. My teacher had called me the day before, saying I would have to take an important final exam.</div>
+          </div>
+          <div class="sample-part tag-mid">
+            <div class="part-tag">Cảm<br>xúc</div>
+            <div class="part-text"><b>To be honest, I felt extremely nervous and stressed</b> when I heard the news, because there were only two days left.</div>
+          </div>
+          <div class="sample-part tag-mid">
+            <div class="part-tag">Sự<br>việc</div>
+            <div class="part-text">On the day of the exam, I <b>suddenly fell sick</b> and got up late — I had <b>only 10 minutes</b> to get to school. <b>Unfortunately</b>, it was <b>raining heavily</b>, and I could hardly find a taxi. I ran through the rain, completely soaked. <b>Finally</b>, I made it just in time, took a deep breath, and <b>did surprisingly well</b> — I got a high score.</div>
+          </div>
+          <div class="sample-part tag-end">
+            <div class="part-tag">Kết</div>
+            <div class="part-text">I have no idea why this happened to me; maybe it was <b>a chance for me to become a better person</b>. For other people, this experience is just <b>a drop in the ocean</b>, but for me, this is <b>so special that I will never forget</b>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">6 kịch bản kể chuyện mẫu</h2>
+  <p style="margin-bottom:18px;">Mỗi kịch bản dùng được cho nhiều dạng đề khác nhau — thuộc 6 cái này là cover được ~90% đề Part 4.</p>
+
+  <div class="story-tabs" role="tablist">
+    <button class="story-tab active" data-story="s1">① In a hurry / Busy</button>
+    <button class="story-tab" data-story="s2">② Help someone</button>
+    <button class="story-tab" data-story="s3">③ Learned something new</button>
+    <button class="story-tab" data-story="s4">④ Met someone impolite</button>
+    <button class="story-tab" data-story="s5">⑤ Many choices / Save money</button>
+    <button class="story-tab" data-story="s6">⑥ Nature / Relax / Visit</button>
+  </div>
+
+  <!-- Story 1 -->
+  <div class="story-panel active" id="s1">
+    <div class="story-prompts">
+      <strong>Dùng được cho:</strong> in a hurry · busy in the past · successful in a challenging situation · received a phone call/email · achieve something
+    </div>
+    <div class="card">
+      <h4>Câu chuyện</h4>
+      <ol class="numbered-list">
+        <li>Teacher called / emailed: I would have to take an important exam.</li>
+        <li>There were only 2 days left, so I had to study all day long.</li>
+        <li>Suddenly, I was sick ⇒ got up late ⇒ had only 10 minutes to get to school.</li>
+        <li>Unfortunately, it was raining heavily.</li>
+        <li>Finally, I did well and got a high score.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Story 2 -->
+  <div class="story-panel" id="s2">
+    <div class="story-prompts">
+      <strong>Dùng được cho:</strong> help someone · được giúp đỡ · friendship
+    </div>
+    <div class="card">
+      <h4>Câu chuyện</h4>
+      <ol class="numbered-list">
+        <li>That was the day of the examination.</li>
+        <li>I forgot to set the alarm then I got up late. I had only 15 minutes to go to school.</li>
+        <li>Suddenly, there was something wrong with my bike. I was so nervous.</li>
+        <li>Fortunately, a friend saw me and gave me a ride to school.</li>
+        <li>Finally, I did well and got a high score.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Story 3 -->
+  <div class="story-panel" id="s3">
+    <div class="story-prompts">
+      <strong>Dùng được cho:</strong> learned something new · did something you did not want to do · try something new
+    </div>
+    <div class="card">
+      <h4>Câu chuyện</h4>
+      <ol class="numbered-list">
+        <li>Our class monitor called: We had to take part in a dance contest.</li>
+        <li>There were not enough people, so I had to join.</li>
+        <li>I did not want to learn dancing at all.</li>
+        <li>I did not accept, but due to the fact that there was no one else in my class, I had to do it.</li>
+        <li>I tried to dance with my classmate, and it turned out that dancing was so exciting.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Story 4 -->
+  <div class="story-panel" id="s4">
+    <div class="story-prompts">
+      <strong>Dùng được cho:</strong> met someone who was impolite · uncomfortable situation · noisy place
+    </div>
+    <div class="card">
+      <h4>Câu chuyện</h4>
+      <ol class="numbered-list">
+        <li>Teacher called / emailed: I would have to take an important exam.</li>
+        <li>There were only 2 days left, so I decided to go to the school library to study.</li>
+        <li>Then I met a group of people. They were extremely impolite as they talked and laughed loudly.</li>
+        <li>It was so noisy that no one could study.</li>
+        <li>I felt uncomfortable, so I came back home to study.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Story 5 -->
+  <div class="story-panel" id="s5">
+    <div class="story-prompts">
+      <strong>Dùng được cho:</strong> had many choices · couldn't buy something you wanted · saved money · made a decision
+    </div>
+    <div class="card">
+      <h4>Câu chuyện</h4>
+      <ol class="numbered-list">
+        <li>Teacher called and told me: I passed the final exam.</li>
+        <li>My mom allowed me to buy things that I loved. I had a lot of choices.</li>
+        <li>I wanted a computer and a book.</li>
+        <li>However, my mom said that <strong>buying a computer was impossible</strong>, as we had to spend so much money.</li>
+        <li>So to save money, we only bought a book. It was <em>"Thinking, Fast and Slow"</em>.</li>
+        <li>It was the most interesting and informative book I had ever read.</li>
+        <li>Reading this book helped me gain a deeper understanding about the way people make decisions. I really love it.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Story 6 -->
+  <div class="story-panel" id="s6">
+    <div class="story-prompts">
+      <strong>Dùng được cho:</strong> surrounded by nature · felt relaxed · visited someone · amusement park · extreme sport · saw an impressive work of art
+    </div>
+    <div class="card">
+      <h4>Câu chuyện · Visited best friend</h4>
+      <ol class="numbered-list">
+        <li>Her house was near a park. Then, we went to the park.</li>
+        <li>There were many trees and lakes in the park. The air was fresh.</li>
+        <li>We participated in a lot of activities.
+          <div style="margin-top:8px;padding-left:8px;border-left:2px solid var(--accent);background:var(--accent-bg);padding:10px 12px;border-radius:4px;font-size:13.5px;">
+            <strong>a) Played extreme sport:</strong> It was motor racing. It looked dangerous but it was fun.<br><br>
+            <strong>b) Visited an art gallery near the park:</strong><br>
+            • I saw an impressive work of art in that gallery.<br>
+            • It was a picture called "___", painted by ___.<br>
+            • To me, it is really eye-catching.
+          </div>
+        </li>
+        <li>It was highly beneficial for our mental health…</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2 class="section-title">Dạng B · Chủ đề (Topic)</h2>
+  <p>Mỗi câu nói khoảng <strong>65-70 giây</strong>. Cấu trúc <strong>A - R - E</strong> + bảng <strong>PMK</strong>.</p>
+
+  <div class="card">
+    <h4>Đề mẫu</h4>
+    <ol class="numbered-list">
+      <li>What are some ways of using the Internet?</li>
+      <li>How do you feel when you use the Internet?</li>
+      <li>Many people think that using the Internet is not good. What is your opinion?</li>
+    </ol>
+
+    <h4 style="margin-top:24px;">Cách triển khai</h4>
+    <ul style="list-style:none;padding:0;">
+      <li style="padding:6px 0;"><strong>A —</strong> Trả lời thẳng câu hỏi.</li>
+      <li style="padding:6px 0;"><strong>R —</strong> Lý do dùng bảng PMK (Physical / Mental / Knowledge).</li>
+      <li style="padding:6px 0;"><strong>E —</strong> Ví dụ cụ thể, có thể là trải nghiệm cá nhân.</li>
+    </ul>
+
+    <div class="sample-block" style="margin-top:18px;">
+      <button class="sample-toggle">
+        <span>📝 Xem ví dụ mẫu (Q: How do you feel when you use the Internet?)</span>
+        <span class="toggle-icon">+</span>
+      </button>
+      <div class="sample-content">
+        <div class="sample-q"><span class="q-label">Q</span>How do you feel when you use the Internet?</div>
+        <div class="sample-part">
+          <div class="part-tag">A<br>Answer</div>
+          <div class="part-text">Honestly, I feel <b>both excited and grateful</b> whenever I use the Internet, as it has become an <b>indispensable part</b> of my daily life.</div>
+        </div>
+        <div class="sample-part tag-mid">
+          <div class="part-tag">R<br>Reason</div>
+          <div class="part-text">Firstly, it <b>gives me the opportunity to expand my knowledge</b> and <b>broaden my horizons</b> — I can learn anything, anytime. Secondly, it <b>helps me feel relaxed</b> after <b>a hectic day</b>, as I can watch funny videos or listen to music to <b>recharge my batteries</b>. Additionally, it allows me to <b>strengthen bonds with</b> my friends and family who live far away.</div>
+        </div>
+        <div class="sample-part tag-end">
+          <div class="part-tag">E<br>Example</div>
+          <div class="part-text"><b>To be more specific</b>, last weekend I joined an online English class, video-called my cousin in Australia, and watched a documentary — all in one afternoon. That made me feel truly <b>refreshed and connected</b>.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PMK MINI -->
+    <div class="pmk-mini" style="margin-top:18px;">
+      <div class="pmk-mini-header">
+        <div class="pmk-mini-label">Sử dụng lý do PMK</div>
+        <span class="icon">+</span>
+      </div>
+      <div class="pmk-mini-body">
+        <div class="pmk-mini-col physical">
+          <h5>P · Physical</h5>
+          <ul>
+            <li>Keep fit and stay healthy</li>
+            <li>Strengthen my immune system</li>
+            <li>Burn fat and calories</li>
+            <li>Develop better physical fitness</li>
+          </ul>
+        </div>
+        <div class="pmk-mini-col mental">
+          <h5>M · Mental</h5>
+          <ul>
+            <li>Recharge my batteries</li>
+            <li>Reduce stress / feel refreshed</li>
+            <li>Elevate my mood / boost energy</li>
+            <li>Strengthen bonds with friends</li>
+            <li>Broaden my social network</li>
+          </ul>
+        </div>
+        <div class="pmk-mini-col knowledge">
+          <h5>K · Knowledge</h5>
+          <ul>
+            <li>Expand my knowledge</li>
+            <li>Broaden my horizons</li>
+            <li>Obtain deeper understanding</li>
+            <li>Learn new things</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip-callout">
+    <strong>1 phút chuẩn bị làm gì?</strong> Viết nhanh 3 keywords cho mở bài, 5 keywords cho thân bài (when/where/what/who/how), và 2 keywords cho kết bài. Không viết cả câu — chỉ keyword để khỏi đọc khi nói.
+  </div>
+
+  <div class="checklist-section">
+    <h3 class="sub-title" style="margin-top:0;">Checklist Part 4</h3>
+    <div class="check-item"><input type="checkbox" id="chk-p4-1"><label for="chk-p4-1">Thuộc cấu trúc Mở-Thân-Kết kể chuyện</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-p4-2"><label for="chk-p4-2">Thuộc kịch bản 1: In a hurry / Busy</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-p4-3"><label for="chk-p4-3">Thuộc kịch bản 2: Help someone</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-p4-4"><label for="chk-p4-4">Thuộc kịch bản 3: Learned something new</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-p4-5"><label for="chk-p4-5">Thuộc kịch bản 4: Met someone impolite</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-p4-6"><label for="chk-p4-6">Thuộc kịch bản 5: Many choices / Save money</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-p4-7"><label for="chk-p4-7">Thuộc kịch bản 6: Nature / Visit</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-p4-8"><label for="chk-p4-8">Đã luyện kể chuyện đủ 2 phút</label></div>
+  </div>
+
+  <div class="notes-box">
+    <h4>📓 Ghi chú của bạn</h4>
+    <textarea data-note="part4" placeholder="Ghi lại các đề đã luyện, kịch bản đã tuỳ biến..."></textarea>
+  </div>
+</section>
+
+<!-- ============ TAB 6: ADJECTIVES ============ -->
+<section class="tab-content" id="tab-adj">
+  <div class="page-eyebrow">Tab 06 — Bảng tính từ</div>
+  <h1 class="page-title">Khen và chê,<br>cơ bản đến nâng cao.</h1>
+  <p class="page-lede">Bảng tính từ phân nhóm — mỗi từ kèm 3 phiên bản paraphrase nâng cao và từ trái nghĩa để tăng vocabulary range.</p>
+
+  <div class="callout">
+    <strong>Cách dùng:</strong> Khi nói, đừng lặp lại từ cơ bản — thay bằng phiên bản paraphrase ở cột giữa để tăng điểm <em>vocabulary range &amp; accuracy</em>. Mỗi câu nên dùng 1-2 tính từ nâng cao.
+  </div>
+
+  <!-- Group 1: Quality / Experience -->
+  <h2 class="section-title">Chất lượng &amp; Trải nghiệm</h2>
+  <div class="adj-table-wrapper">
+    <table class="adj-table">
+      <thead>
+        <tr>
+          <th style="width:14%;">Cơ bản</th>
+          <th style="width:10%;">Nghĩa</th>
+          <th style="width:18%;">Đồng nghĩa</th>
+          <th style="width:42%;">Paraphrase nâng cao</th>
+          <th style="width:16%;">Trái nghĩa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="adj-basic">Interesting</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">hay, thú vị</td>
+          <td class="adj-syn">fascinating · engaging · captivating</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>It really catches my attention every time.</div>
+            <div><span class="num">②</span>I find it incredibly thought-provoking.</div>
+            <div><span class="num">③</span>It keeps me hooked from start to finish.</div>
+          </td>
+          <td class="adj-ant">boring · dull · tedious</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Useful</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">hữu ích</td>
+          <td class="adj-syn">helpful · practical · beneficial</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>It comes in handy in many situations.</div>
+            <div><span class="num">②</span>It serves a wide range of purposes.</div>
+            <div><span class="num">③</span>It makes my daily life so much easier.</div>
+          </td>
+          <td class="adj-ant">useless · pointless</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Popular</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">phổ biến, được yêu thích</td>
+          <td class="adj-syn">well-loved · widely enjoyed · trendy</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>It is widely embraced by people of all ages.</div>
+            <div><span class="num">②</span>It has gained huge appeal in recent years.</div>
+            <div><span class="num">③</span>Almost everyone I know is into it.</div>
+          </td>
+          <td class="adj-ant">unpopular · obscure</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Famous</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">nổi tiếng</td>
+          <td class="adj-syn">well-known · renowned · iconic</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>It is recognised by people all around the world.</div>
+            <div><span class="num">②</span>It has earned a strong reputation over the years.</div>
+            <div><span class="num">③</span>You can hardly find anyone who hasn't heard of it.</div>
+          </td>
+          <td class="adj-ant">unknown · obscure</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Modern</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">hiện đại</td>
+          <td class="adj-syn">contemporary · up-to-date · cutting-edge</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>It reflects the latest trends and technology.</div>
+            <div><span class="num">②</span>It has a sleek, contemporary feel to it.</div>
+            <div><span class="num">③</span>It keeps up with today's fast-paced lifestyle.</div>
+          </td>
+          <td class="adj-ant">old-fashioned · outdated</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Group 2: Convenience / Cost -->
+  <h2 class="section-title">Tiện lợi &amp; Chi phí</h2>
+  <div class="adj-table-wrapper">
+    <table class="adj-table">
+      <thead>
+        <tr>
+          <th style="width:14%;">Cơ bản</th>
+          <th style="width:10%;">Nghĩa</th>
+          <th style="width:18%;">Đồng nghĩa</th>
+          <th style="width:42%;">Paraphrase nâng cao</th>
+          <th style="width:16%;">Trái nghĩa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="adj-basic">Convenient</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">thuận tiện</td>
+          <td class="adj-syn">handy · accessible · user-friendly</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>It saves me so much time and effort.</div>
+            <div><span class="num">②</span>It is just a few clicks / steps away.</div>
+            <div><span class="num">③</span>It fits perfectly into my daily routine.</div>
+          </td>
+          <td class="adj-ant">inconvenient · troublesome</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Cheap</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">rẻ</td>
+          <td class="adj-syn">affordable · reasonable · budget-friendly</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>It won't break the bank.</div>
+            <div><span class="num">②</span>It offers great value for money.</div>
+            <div><span class="num">③</span>It is light on the wallet, even for students.</div>
+          </td>
+          <td class="adj-ant">expensive · costly · pricey</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Expensive</div><span class="adj-cat cat-negative">negative</span></td>
+          <td class="adj-vn">đắt đỏ</td>
+          <td class="adj-syn">costly · pricey · overpriced</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>It costs me a fortune to afford one.</div>
+            <div><span class="num">②</span>The price tag is way beyond my budget.</div>
+            <div><span class="num">③</span>I have to save up for months just to buy it.</div>
+          </td>
+          <td class="adj-ant">cheap · affordable</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Fast</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">nhanh</td>
+          <td class="adj-syn">quick · rapid · speedy</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>It happens in the blink of an eye.</div>
+            <div><span class="num">②</span>It gets things done in no time.</div>
+            <div><span class="num">③</span>It is lightning-fast compared to other options.</div>
+          </td>
+          <td class="adj-ant">slow · sluggish</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Group 3: Health / Food -->
+  <h2 class="section-title">Sức khỏe &amp; Ẩm thực</h2>
+  <div class="adj-table-wrapper">
+    <table class="adj-table">
+      <thead>
+        <tr>
+          <th style="width:14%;">Cơ bản</th>
+          <th style="width:10%;">Nghĩa</th>
+          <th style="width:18%;">Đồng nghĩa</th>
+          <th style="width:42%;">Paraphrase nâng cao</th>
+          <th style="width:16%;">Trái nghĩa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="adj-basic">Healthy</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">có lợi cho sức khoẻ</td>
+          <td class="adj-syn">nutritious · wholesome · good for you</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>It is packed with nutrients and vitamins.</div>
+            <div><span class="num">②</span>It is great for keeping fit and staying in shape.</div>
+            <div><span class="num">③</span>It strengthens my immune system over time.</div>
+          </td>
+          <td class="adj-ant">unhealthy · junk · harmful</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Delicious</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">ngon</td>
+          <td class="adj-syn">tasty · mouth-watering · scrumptious</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>It tastes absolutely heavenly.</div>
+            <div><span class="num">②</span>The flavours just melt in my mouth.</div>
+            <div><span class="num">③</span>I can't get enough of it — it's that good.</div>
+          </td>
+          <td class="adj-ant">tasteless · bland · awful</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Fresh</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">tươi</td>
+          <td class="adj-syn">crisp · newly-made · just-picked</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>It is straight from the farm to the table.</div>
+            <div><span class="num">②</span>It still has that crisp, natural flavour.</div>
+            <div><span class="num">③</span>You can really taste how recently it was prepared.</div>
+          </td>
+          <td class="adj-ant">stale · spoiled · off</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Group 4: Comfort / Atmosphere -->
+  <h2 class="section-title">Cảm xúc &amp; Không khí</h2>
+  <div class="adj-table-wrapper">
+    <table class="adj-table">
+      <thead>
+        <tr>
+          <th style="width:14%;">Cơ bản</th>
+          <th style="width:10%;">Nghĩa</th>
+          <th style="width:18%;">Đồng nghĩa</th>
+          <th style="width:42%;">Paraphrase nâng cao</th>
+          <th style="width:16%;">Trái nghĩa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="adj-basic">Relaxing</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">thư giãn</td>
+          <td class="adj-syn">calming · soothing · stress-relieving</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>It helps me unwind after a hectic day.</div>
+            <div><span class="num">②</span>It puts my mind completely at ease.</div>
+            <div><span class="num">③</span>It is like recharging my batteries.</div>
+          </td>
+          <td class="adj-ant">stressful · tiring</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Comfortable</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">thoải mái</td>
+          <td class="adj-syn">cosy · snug · at ease</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>It feels like a warm hug after a long day.</div>
+            <div><span class="num">②</span>I feel completely at home there.</div>
+            <div><span class="num">③</span>It is the perfect place to kick back and chill out.</div>
+          </td>
+          <td class="adj-ant">uncomfortable · awkward</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Pleasant</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">dễ chịu</td>
+          <td class="adj-syn">enjoyable · agreeable · delightful</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>It puts a smile on my face every time.</div>
+            <div><span class="num">②</span>The atmosphere is just lovely and welcoming.</div>
+            <div><span class="num">③</span>It is the kind of experience you simply enjoy.</div>
+          </td>
+          <td class="adj-ant">unpleasant · awful</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Exciting</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">nhộn nhịp, thích thú</td>
+          <td class="adj-syn">thrilling · exhilarating · lively</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>It gives me an adrenaline rush every time.</div>
+            <div><span class="num">②</span>It is the kind of experience that makes my heart race.</div>
+            <div><span class="num">③</span>I'm always buzzing with energy afterward.</div>
+          </td>
+          <td class="adj-ant">boring · dull</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Group 5: Place atmosphere -->
+  <h2 class="section-title">Không gian &amp; Địa điểm</h2>
+  <div class="adj-table-wrapper">
+    <table class="adj-table">
+      <thead>
+        <tr>
+          <th style="width:14%;">Cơ bản</th>
+          <th style="width:10%;">Nghĩa</th>
+          <th style="width:18%;">Đồng nghĩa</th>
+          <th style="width:42%;">Paraphrase nâng cao</th>
+          <th style="width:16%;">Trái nghĩa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="adj-basic">Beautiful</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">đẹp</td>
+          <td class="adj-syn">gorgeous · stunning · breathtaking</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>It is a feast for the eyes.</div>
+            <div><span class="num">②</span>It takes my breath away every single time.</div>
+            <div><span class="num">③</span>The view is absolutely picture-perfect.</div>
+          </td>
+          <td class="adj-ant">ugly · unattractive</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Quiet</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">yên tĩnh</td>
+          <td class="adj-syn">silent · tranquil · still</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>You could hear a pin drop.</div>
+            <div><span class="num">②</span>It is the perfect place to clear my head.</div>
+            <div><span class="num">③</span>The silence is so calming it feels almost magical.</div>
+          </td>
+          <td class="adj-ant">noisy · loud</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Peaceful</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">yên bình</td>
+          <td class="adj-syn">serene · calm · tranquil</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>It feels like a little corner of paradise.</div>
+            <div><span class="num">②</span>It washes all my worries away.</div>
+            <div><span class="num">③</span>Time seems to slow down when I'm there.</div>
+          </td>
+          <td class="adj-ant">chaotic · hectic</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Safe</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">an toàn</td>
+          <td class="adj-syn">secure · protected · risk-free</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>I have complete peace of mind there.</div>
+            <div><span class="num">②</span>I never have to worry about anything going wrong.</div>
+            <div><span class="num">③</span>It is one of the most secure places I know.</div>
+          </td>
+          <td class="adj-ant">dangerous · risky</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Crowded</div><span class="adj-cat cat-negative">negative</span></td>
+          <td class="adj-vn">đông đúc</td>
+          <td class="adj-syn">packed · jam-packed · bustling</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>It is packed to the rafters with people.</div>
+            <div><span class="num">②</span>You can hardly find a space to stand.</div>
+            <div><span class="num">③</span>It is so crowded I can barely move an inch.</div>
+          </td>
+          <td class="adj-ant">empty · deserted · quiet</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Noisy</div><span class="adj-cat cat-negative">negative</span></td>
+          <td class="adj-vn">ồn ào</td>
+          <td class="adj-syn">loud · deafening · clamorous</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>The noise is enough to drive me crazy.</div>
+            <div><span class="num">②</span>I can barely hear myself think.</div>
+            <div><span class="num">③</span>It is so loud it gives me a headache.</div>
+          </td>
+          <td class="adj-ant">quiet · silent · peaceful</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Polluted</div><span class="adj-cat cat-negative">negative</span></td>
+          <td class="adj-vn">bị ô nhiễm</td>
+          <td class="adj-syn">contaminated · dirty · smoggy</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>The air is thick with smog and dust.</div>
+            <div><span class="num">②</span>It is heavily contaminated with harmful substances.</div>
+            <div><span class="num">③</span>You can hardly breathe without feeling sick.</div>
+          </td>
+          <td class="adj-ant">clean · pristine · fresh</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Group 6: People / Personality -->
+  <h2 class="section-title">Con người &amp; Tính cách</h2>
+  <div class="adj-table-wrapper">
+    <table class="adj-table">
+      <thead>
+        <tr>
+          <th style="width:14%;">Cơ bản</th>
+          <th style="width:10%;">Nghĩa</th>
+          <th style="width:18%;">Đồng nghĩa</th>
+          <th style="width:42%;">Paraphrase nâng cao</th>
+          <th style="width:16%;">Trái nghĩa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="adj-basic">Friendly</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">thân thiện</td>
+          <td class="adj-syn">warm · approachable · sociable</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>They always greet me with a big smile.</div>
+            <div><span class="num">②</span>They make everyone feel right at home.</div>
+            <div><span class="num">③</span>They are the kind of people you click with instantly.</div>
+          </td>
+          <td class="adj-ant">unfriendly · cold · distant</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Kind</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">tốt bụng</td>
+          <td class="adj-syn">caring · thoughtful · considerate</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>They always go out of their way to help others.</div>
+            <div><span class="num">②</span>They have a heart of gold.</div>
+            <div><span class="num">③</span>They never hesitate to lend a hand when needed.</div>
+          </td>
+          <td class="adj-ant">unkind · mean · cruel</td>
+        </tr>
+        <tr>
+          <td><div class="adj-basic">Kind-hearted</div><span class="adj-cat cat-positive">positive</span></td>
+          <td class="adj-vn">có trái tim nhân hậu</td>
+          <td class="adj-syn">compassionate · big-hearted · warm-hearted</td>
+          <td class="adj-para">
+            <div><span class="num">①</span>Their kindness truly comes from deep within.</div>
+            <div><span class="num">②</span>They genuinely care about everyone around them.</div>
+            <div><span class="num">③</span>They are the kind of person who would give the shirt off their back.</div>
+          </td>
+          <td class="adj-ant">cold-hearted · heartless</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout tip-callout">
+    <strong>Mẹo dùng bảng này:</strong> Mỗi tuần học thuộc 1 nhóm. Khi luyện nói, ép bản thân thay ít nhất 2 tính từ cơ bản bằng phiên bản paraphrase. Sau 6 tuần là dùng được tự nhiên.
+  </div>
+
+  <div class="checklist-section">
+    <h3 class="sub-title" style="margin-top:0;">Checklist tính từ</h3>
+    <div class="check-item"><input type="checkbox" id="chk-adj-1"><label for="chk-adj-1">Thuộc nhóm Chất lượng &amp; Trải nghiệm</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-adj-2"><label for="chk-adj-2">Thuộc nhóm Tiện lợi &amp; Chi phí</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-adj-3"><label for="chk-adj-3">Thuộc nhóm Sức khoẻ &amp; Ẩm thực</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-adj-4"><label for="chk-adj-4">Thuộc nhóm Cảm xúc &amp; Không khí</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-adj-5"><label for="chk-adj-5">Thuộc nhóm Không gian &amp; Địa điểm</label></div>
+    <div class="check-item"><input type="checkbox" id="chk-adj-6"><label for="chk-adj-6">Thuộc nhóm Con người &amp; Tính cách</label></div>
+  </div>
+</section>
+
+<!-- ============ TAB 7: SUMMARY ============ -->
+<section class="tab-content" id="tab-summary">
+  <div class="page-eyebrow">Tab 07 — Tổng hợp</div>
+  <h1 class="page-title">Tất cả bài mẫu,<br>một chỗ.</h1>
+  <p class="page-lede">Trang ôn nhanh trước ngày thi — bấm vào từng mục để mở rộng. Tổng hợp 7 nội dung quan trọng nhất.</p>
+
+  <div class="summary-intro">
+    <h3>💡 Cách dùng tab này</h3>
+    <p style="margin-bottom:0;color:var(--ink-soft);">Trước kỳ thi, mở từng mục, đọc to bài mẫu, học thuộc keyword in đậm. Mục tiêu: nhìn vào đề là biết ngay nên ghép template nào với lý do PMK nào.</p>
+  </div>
+
+  <!-- 01 Dạng chung chung -->
+  <div class="summary-section">
+    <div class="summary-section-head">
+      <div class="head-left">
+        <div class="head-num">01</div>
+        <div class="head-titles">
+          <div class="head-title">Dạng chung chung · N - Adj - V</div>
+          <div class="head-sub">Part 1 · Tell me about ___ · 30s</div>
+        </div>
+      </div>
+      <span class="head-toggle">+</span>
+    </div>
+    <div class="summary-section-body">
+      <div class="callout"><strong>Cấu trúc:</strong> N (đối tượng đó là gì) → Adj (đối tượng đó như thế nào) → V (bạn thường làm/dùng nó ra sao)</div>
+
+      <div class="sample-content open" style="border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:14px;">
+        <div class="sample-q"><span class="q-label">Q</span>Tell me about your favourite restaurant.</div>
+        <div class="sample-part">
+          <div class="part-tag">N<br>Noun</div>
+          <div class="part-text">My favourite restaurant is called <b>Pho Thin</b>. It is a small <b>Vietnamese restaurant</b> located in the <b>heart of my city</b>.</div>
+        </div>
+        <div class="sample-part tag-mid">
+          <div class="part-tag">Adj<br>Adject.</div>
+          <div class="part-text">It is <b>incredibly popular</b> and <b>well-known</b> among locals. The food is <b>mouth-watering</b>, and the prices are <b>surprisingly affordable</b>.</div>
+        </div>
+        <div class="sample-part tag-end">
+          <div class="part-tag">V<br>Verb</div>
+          <div class="part-text">I usually go there on weekends with my family. We often order a bowl of beef pho and chat together — it's a wonderful way to <b>recharge my batteries</b>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 Dạng chi tiết -->
+  <div class="summary-section">
+    <div class="summary-section-head">
+      <div class="head-left">
+        <div class="head-num">02</div>
+        <div class="head-titles">
+          <div class="head-title">Dạng chi tiết · A - R - E</div>
+          <div class="head-sub">Part 1, 2 Q&amp;A, 3 Q&amp;A, 4 Topic · Wh-/Yes-no</div>
+        </div>
+      </div>
+      <span class="head-toggle">+</span>
+    </div>
+    <div class="summary-section-body">
+      <div class="callout"><strong>Cấu trúc:</strong> A (trả lời trực tiếp) → R (lý do bằng PMK) → E (ví dụ cụ thể với <em>For example/instance</em>)</div>
+
+      <div class="sample-content open" style="border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:14px;">
+        <div class="sample-q"><span class="q-label">Q</span>What do you usually do in your free time?</div>
+        <div class="sample-part">
+          <div class="part-tag">A<br>Answer</div>
+          <div class="part-text">In my <b>spare time</b>, I usually <b>go jogging</b> in the park near my house.</div>
+        </div>
+        <div class="sample-part tag-mid">
+          <div class="part-tag">R<br>Reason</div>
+          <div class="part-text">I love this activity because it <b>gives me the opportunity to recharge my batteries</b> after a <b>hectic day</b>. Moreover, it helps me <b>keep fit and strengthen my immune system</b>.</div>
+        </div>
+        <div class="sample-part tag-end">
+          <div class="part-tag">E<br>Example</div>
+          <div class="part-text"><b>To be more specific</b>, I often run for about 30 minutes every evening, and after that I feel <b>refreshed and peaceful</b>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 Miêu tả tranh -->
+  <div class="summary-section">
+    <div class="summary-section-head">
+      <div class="head-left">
+        <div class="head-num">03</div>
+        <div class="head-titles">
+          <div class="head-title">Miêu tả 1 tranh</div>
+          <div class="head-sub">Part 2 · Câu 1 · 45s</div>
+        </div>
+      </div>
+      <span class="head-toggle">+</span>
+    </div>
+    <div class="summary-section-body">
+      <div class="callout"><strong>Cấu trúc:</strong> Mở bài → Thân (Con người 5 ý: số lượng/tuổi/quần áo/hành động/cảm xúc + Background) → Kết bài</div>
+
+      <div class="sample-content open" style="border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:14px;">
+        <div class="sample-part">
+          <div class="part-tag">Mở</div>
+          <div class="part-text"><b>In this picture, I can see</b> people <b>having dinner together</b>.</div>
+        </div>
+        <div class="sample-part tag-mid">
+          <div class="part-tag">Thân<br>Người</div>
+          <div class="part-text"><b>There are four people</b> in the picture — they look like a family. The parents are <b>in their forties</b>, while the children seem to be <b>in their early teens</b>. Everyone is <b>wearing casual clothes</b>, which look nice on them. They are <b>eating, talking and laughing</b>. <b>Judging from their facial expressions</b>, I suppose they are feeling <b>extremely happy and relaxed</b>.</div>
+        </div>
+        <div class="sample-part tag-mid">
+          <div class="part-tag">Thân<br>Cảnh</div>
+          <div class="part-text"><b>In the background</b>, I can see a lot of things, such as <b>a wooden table full of delicious dishes</b>, <b>a warm light hanging from the ceiling</b>, and <b>some plants in the corner</b>. I guess the weather is <b>pleasant</b>.</div>
+        </div>
+        <div class="sample-part tag-end">
+          <div class="part-tag">Kết</div>
+          <div class="part-text"><b>All in all</b>, I think it is a <b>lovely picture</b> that I really <b>enjoy looking at</b>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 So sánh 2 tranh -->
+  <div class="summary-section">
+    <div class="summary-section-head">
+      <div class="head-left">
+        <div class="head-num">04</div>
+        <div class="head-titles">
+          <div class="head-title">So sánh 2 tranh</div>
+          <div class="head-sub">Part 3 · Câu 1 · 45s</div>
+        </div>
+      </div>
+      <span class="head-toggle">+</span>
+    </div>
+    <div class="summary-section-body">
+      <div class="callout"><strong>Cấu trúc:</strong> Mở → Giống (1 ý) → Khác (3 trục: người/nơi/hành động) → Kết</div>
+
+      <div class="sample-content open" style="border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:14px;">
+        <div class="sample-part">
+          <div class="part-tag">Mở</div>
+          <div class="part-text"><b>The two pictures show</b> people <b>studying in different places</b>.</div>
+        </div>
+        <div class="sample-part tag-mid">
+          <div class="part-tag">Giống</div>
+          <div class="part-text"><b>Both pictures share several things in common</b>. <b>Both look lively with gorgeous colours</b>, and the people in both seem to be <b>focused and hard-working</b>.</div>
+        </div>
+        <div class="sample-part tag-mid">
+          <div class="part-tag">Khác<br>Người</div>
+          <div class="part-text"><b>First of all</b>, let's talk about the number and age of the people. <b>In the first picture</b>, there is only <b>one young man, probably in his twenties</b>, <b>whereas in the second picture</b>, there are <b>many students of different ages</b>.</div>
+        </div>
+        <div class="sample-part tag-mid">
+          <div class="part-tag">Khác<br>Nơi</div>
+          <div class="part-text"><b>Secondly</b>, I suppose the first one was taken in <b>a cosy bedroom at home</b>, and the second was taken in <b>a modern public library</b>.</div>
+        </div>
+        <div class="sample-part tag-mid">
+          <div class="part-tag">Khác<br>HĐ</div>
+          <div class="part-text"><b>The actions of the people are also completely different</b>. The first picture shows a person <b>reading on a laptop</b>, but the second shows people <b>writing notes and discussing in small groups</b>.</div>
+        </div>
+        <div class="sample-part tag-end">
+          <div class="part-tag">Kết</div>
+          <div class="part-text"><b>All in all</b>, despite a few differences, both pictures share <b>the same lively atmosphere</b>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 Bài kể chuyện -->
+  <div class="summary-section">
+    <div class="summary-section-head">
+      <div class="head-left">
+        <div class="head-num">05</div>
+        <div class="head-titles">
+          <div class="head-title">Bài kể chuyện</div>
+          <div class="head-sub">Part 4 · 1' chuẩn bị + 2' nói</div>
+        </div>
+      </div>
+      <span class="head-toggle">+</span>
+    </div>
+    <div class="summary-section-body">
+      <div class="callout"><strong>Cấu trúc:</strong> Mở (numerous moments... however, one time...) → Bối cảnh → Cảm xúc → Sự việc (when/where/what/who/how + drama) → Kết (drop in the ocean)</div>
+
+      <div class="sample-content open" style="border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:14px;">
+        <div class="sample-q"><span class="q-label">Đề</span>Tell me about a time when you were in a hurry.</div>
+        <div class="sample-part">
+          <div class="part-tag">Mở</div>
+          <div class="part-text"><b>Over the course of my life, I have experienced numerous moments when</b> I had to do things in a rush. Each of them has left me with <b>unique emotions and meaningful lessons</b>. <b>However, there is one time that was so memorable that I will never forget it</b>. Let me tell you about it.</div>
+        </div>
+        <div class="sample-part tag-mid">
+          <div class="part-tag">Bối<br>cảnh</div>
+          <div class="part-text"><b>As far as I can remember, it was about three years ago when I was a student</b>. My teacher had called me the day before, saying I would have to take an important final exam.</div>
+        </div>
+        <div class="sample-part tag-mid">
+          <div class="part-tag">Cảm<br>xúc</div>
+          <div class="part-text"><b>To be honest, I felt extremely nervous and stressed</b> when I heard the news, because there were only two days left.</div>
+        </div>
+        <div class="sample-part tag-mid">
+          <div class="part-tag">Sự<br>việc</div>
+          <div class="part-text">On the day of the exam, I <b>suddenly fell sick</b> and got up late — I had <b>only 10 minutes</b> to get to school. <b>Unfortunately</b>, it was <b>raining heavily</b>. I ran through the rain, completely soaked. <b>Finally</b>, I made it just in time and <b>did surprisingly well</b> — I got a high score.</div>
+        </div>
+        <div class="sample-part tag-end">
+          <div class="part-tag">Kết</div>
+          <div class="part-text">I have no idea why this happened to me; maybe it was <b>a chance for me to become a better person</b>. For other people, this is just <b>a drop in the ocean</b>, but for me, this is <b>so special that I will never forget</b>.</div>
+        </div>
+      </div>
+
+      <h4 style="margin-top:24px;">6 kịch bản kể chuyện áp dụng được</h4>
+      <ol class="numbered-list">
+        <li><strong>In a hurry / Busy / Successful in challenge / Received phone call / Achieve something</strong> → Teacher gọi báo có bài thi quan trọng, học ngày đêm, ốm, dậy muộn, trời mưa, vẫn được điểm cao.</li>
+        <li><strong>Help someone</strong> → Quên đặt báo thức, dậy muộn, xe hỏng, bạn cho đi nhờ, được điểm cao.</li>
+        <li><strong>Learned something new / Did something you didn't want</strong> → Lớp trưởng gọi, phải thi nhảy, không muốn, vẫn tham gia, hoá ra rất thú vị.</li>
+        <li><strong>Met someone impolite</strong> → Lên thư viện học, gặp nhóm người ồn ào, khó chịu, đành về nhà học.</li>
+        <li><strong>Many choices / Couldn't buy / Saved money</strong> → Đỗ kỳ thi, mẹ cho mua đồ, muốn máy tính + sách, mẹ không cho mua máy tính, chỉ mua sách "Thinking, Fast and Slow".</li>
+        <li><strong>Nature / Relaxed / Visited / Amusement / Extreme sport / Art</strong> → Thăm bạn thân, đi công viên gần nhà, chơi motor racing, thăm gallery thấy tác phẩm "___".</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- 06 Bảng PMK -->
+  <div class="summary-section">
+    <div class="summary-section-head">
+      <div class="head-left">
+        <div class="head-num">06</div>
+        <div class="head-titles">
+          <div class="head-title">Bảng PMK · Lý do trả lời</div>
+          <div class="head-sub">Dùng cho phần R &amp; E của cấu trúc A-R-E</div>
+        </div>
+      </div>
+      <span class="head-toggle">+</span>
+    </div>
+    <div class="summary-section-body">
+      <div class="pmk-grid">
+        <div class="pmk-group physical">
+          <div class="group-header">
+            <div class="group-icon">P</div>
+            <div>
+              <div class="group-name">Physical Health</div>
+              <div class="group-sub">Sức khỏe thể chất</div>
+            </div>
+          </div>
+          <ul class="pmk-list">
+            <li><span class="pmk-num">01</span>It is good for my physical health</li>
+            <li><span class="pmk-num">02</span>Help me keep fit and stay healthy</li>
+            <li><span class="pmk-num">03</span>Be in good state of health</li>
+            <li><span class="pmk-num">04</span>Strengthen my immune system</li>
+            <li><span class="pmk-num">05</span>Develop better physical fitness</li>
+            <li><span class="pmk-num">06</span>Burn fat and calories</li>
+          </ul>
+        </div>
+
+        <div class="pmk-group mental">
+          <div class="group-header">
+            <div class="group-icon">M</div>
+            <div>
+              <div class="group-name">Mental Health</div>
+              <div class="group-sub">Sức khỏe tinh thần</div>
+            </div>
+          </div>
+          <ul class="pmk-list">
+            <div class="pmk-sub-label">Một mình</div>
+            <li><span class="pmk-num">a</span>Feel relaxed / refreshed / peaceful</li>
+            <li><span class="pmk-num">b</span>Reduce stress · chill out · take a rest</li>
+            <li><span class="pmk-num">c</span>Recharge my batteries</li>
+            <li><span class="pmk-num">d</span>Elevate my mood · boost my energy</li>
+            <div class="pmk-sub-label">Nhiều mình</div>
+            <li><span class="pmk-num">e</span>Make new friends · have a good time</li>
+            <li><span class="pmk-num">f</span>Strengthen bonds with friends &amp; family</li>
+            <li><span class="pmk-num">g</span>Broaden my social network / circle</li>
+            <li><span class="pmk-num">h</span>Enrich my social life</li>
+            <li><span class="pmk-num">i</span>Enhance my overall well-being</li>
+          </ul>
+        </div>
+
+        <div class="pmk-group knowledge">
+          <div class="group-header">
+            <div class="group-icon">K</div>
+            <div>
+              <div class="group-name">Knowledge</div>
+              <div class="group-sub">Kiến thức</div>
+            </div>
+          </div>
+          <ul class="pmk-list">
+            <li><span class="pmk-num">01</span>Increase / expand my knowledge</li>
+            <li><span class="pmk-num">02</span>Learn new things</li>
+            <li><span class="pmk-num">03</span>Broaden my horizons and perspectives</li>
+            <li><span class="pmk-num">04</span>Obtain a deeper understanding of ___</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 Bảng tính từ khen chê -->
+  <div class="summary-section">
+    <div class="summary-section-head">
+      <div class="head-left">
+        <div class="head-num">07</div>
+        <div class="head-titles">
+          <div class="head-title">Bảng tính từ khen chê</div>
+          <div class="head-sub">Cơ bản → Paraphrase nâng cao</div>
+        </div>
+      </div>
+      <span class="head-toggle">+</span>
+    </div>
+    <div class="summary-section-body">
+      <div class="callout"><strong>Mẹo:</strong> Mỗi câu trả lời, thay ít nhất 2 tính từ cơ bản (good/nice/bad) bằng phiên bản nâng cao bên dưới.</div>
+
+      <div class="adj-table-wrapper" style="margin-top:14px;">
+        <table class="adj-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">Cơ bản</th>
+              <th style="width:12%;">Nghĩa</th>
+              <th style="width:35%;">Paraphrase nâng cao (1 câu)</th>
+              <th style="width:35%;">Đồng nghĩa &amp; trái nghĩa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><div class="adj-basic">Interesting</div></td><td class="adj-vn">hay, thú vị</td><td class="adj-para">It really <b>catches my attention</b> every time.</td><td><span class="adj-syn">fascinating · captivating</span> · <span class="adj-ant">boring · dull</span></td></tr>
+            <tr><td><div class="adj-basic">Useful</div></td><td class="adj-vn">hữu ích</td><td class="adj-para">It <b>comes in handy</b> in many situations.</td><td><span class="adj-syn">helpful · practical</span> · <span class="adj-ant">useless</span></td></tr>
+            <tr><td><div class="adj-basic">Popular</div></td><td class="adj-vn">phổ biến</td><td class="adj-para">It is <b>widely embraced</b> by people of all ages.</td><td><span class="adj-syn">well-loved · trendy</span> · <span class="adj-ant">unpopular</span></td></tr>
+            <tr><td><div class="adj-basic">Famous</div></td><td class="adj-vn">nổi tiếng</td><td class="adj-para">It is <b>recognised by people all around the world</b>.</td><td><span class="adj-syn">well-known · renowned</span> · <span class="adj-ant">unknown</span></td></tr>
+            <tr><td><div class="adj-basic">Modern</div></td><td class="adj-vn">hiện đại</td><td class="adj-para">It reflects <b>the latest trends and technology</b>.</td><td><span class="adj-syn">contemporary · cutting-edge</span> · <span class="adj-ant">outdated</span></td></tr>
+            <tr><td><div class="adj-basic">Convenient</div></td><td class="adj-vn">thuận tiện</td><td class="adj-para">It <b>saves me so much time and effort</b>.</td><td><span class="adj-syn">handy · accessible</span> · <span class="adj-ant">inconvenient</span></td></tr>
+            <tr><td><div class="adj-basic">Cheap</div></td><td class="adj-vn">rẻ</td><td class="adj-para">It offers <b>great value for money</b>.</td><td><span class="adj-syn">affordable · reasonable</span> · <span class="adj-ant">expensive</span></td></tr>
+            <tr><td><div class="adj-basic">Expensive</div></td><td class="adj-vn">đắt đỏ</td><td class="adj-para">It <b>costs me a fortune</b> to afford one.</td><td><span class="adj-syn">costly · pricey</span> · <span class="adj-ant">cheap</span></td></tr>
+            <tr><td><div class="adj-basic">Fast</div></td><td class="adj-vn">nhanh</td><td class="adj-para">It happens <b>in the blink of an eye</b>.</td><td><span class="adj-syn">quick · rapid · speedy</span> · <span class="adj-ant">slow</span></td></tr>
+            <tr><td><div class="adj-basic">Healthy</div></td><td class="adj-vn">tốt cho sức khoẻ</td><td class="adj-para">It is <b>packed with nutrients and vitamins</b>.</td><td><span class="adj-syn">nutritious · wholesome</span> · <span class="adj-ant">unhealthy</span></td></tr>
+            <tr><td><div class="adj-basic">Delicious</div></td><td class="adj-vn">ngon</td><td class="adj-para">The flavours <b>just melt in my mouth</b>.</td><td><span class="adj-syn">tasty · mouth-watering</span> · <span class="adj-ant">tasteless</span></td></tr>
+            <tr><td><div class="adj-basic">Fresh</div></td><td class="adj-vn">tươi</td><td class="adj-para">It is <b>straight from the farm to the table</b>.</td><td><span class="adj-syn">crisp · newly-made</span> · <span class="adj-ant">stale</span></td></tr>
+            <tr><td><div class="adj-basic">Relaxing</div></td><td class="adj-vn">thư giãn</td><td class="adj-para">It helps me <b>unwind after a hectic day</b>.</td><td><span class="adj-syn">calming · soothing</span> · <span class="adj-ant">stressful</span></td></tr>
+            <tr><td><div class="adj-basic">Comfortable</div></td><td class="adj-vn">thoải mái</td><td class="adj-para">It feels like <b>a warm hug after a long day</b>.</td><td><span class="adj-syn">cosy · snug · at ease</span> · <span class="adj-ant">uncomfortable</span></td></tr>
+            <tr><td><div class="adj-basic">Pleasant</div></td><td class="adj-vn">dễ chịu</td><td class="adj-para">It <b>puts a smile on my face</b> every time.</td><td><span class="adj-syn">enjoyable · delightful</span> · <span class="adj-ant">unpleasant</span></td></tr>
+            <tr><td><div class="adj-basic">Exciting</div></td><td class="adj-vn">nhộn nhịp</td><td class="adj-para">It gives me <b>an adrenaline rush</b> every time.</td><td><span class="adj-syn">thrilling · exhilarating</span> · <span class="adj-ant">boring</span></td></tr>
+            <tr><td><div class="adj-basic">Beautiful</div></td><td class="adj-vn">đẹp</td><td class="adj-para">It is <b>a feast for the eyes</b>.</td><td><span class="adj-syn">gorgeous · stunning</span> · <span class="adj-ant">ugly</span></td></tr>
+            <tr><td><div class="adj-basic">Quiet</div></td><td class="adj-vn">yên tĩnh</td><td class="adj-para">You could <b>hear a pin drop</b>.</td><td><span class="adj-syn">silent · tranquil</span> · <span class="adj-ant">noisy</span></td></tr>
+            <tr><td><div class="adj-basic">Peaceful</div></td><td class="adj-vn">yên bình</td><td class="adj-para">It feels like <b>a little corner of paradise</b>.</td><td><span class="adj-syn">serene · calm</span> · <span class="adj-ant">chaotic</span></td></tr>
+            <tr><td><div class="adj-basic">Safe</div></td><td class="adj-vn">an toàn</td><td class="adj-para">I have <b>complete peace of mind</b> there.</td><td><span class="adj-syn">secure · protected</span> · <span class="adj-ant">dangerous</span></td></tr>
+            <tr><td><div class="adj-basic">Crowded</div></td><td class="adj-vn">đông đúc</td><td class="adj-para">It is <b>packed to the rafters</b> with people.</td><td><span class="adj-syn">jam-packed · bustling</span> · <span class="adj-ant">empty</span></td></tr>
+            <tr><td><div class="adj-basic">Noisy</div></td><td class="adj-vn">ồn ào</td><td class="adj-para">I can <b>barely hear myself think</b>.</td><td><span class="adj-syn">loud · deafening</span> · <span class="adj-ant">quiet</span></td></tr>
+            <tr><td><div class="adj-basic">Polluted</div></td><td class="adj-vn">ô nhiễm</td><td class="adj-para">The air is <b>thick with smog and dust</b>.</td><td><span class="adj-syn">contaminated · smoggy</span> · <span class="adj-ant">clean</span></td></tr>
+            <tr><td><div class="adj-basic">Friendly</div></td><td class="adj-vn">thân thiện</td><td class="adj-para">They <b>greet me with a big smile</b> every time.</td><td><span class="adj-syn">warm · approachable</span> · <span class="adj-ant">unfriendly</span></td></tr>
+            <tr><td><div class="adj-basic">Kind</div></td><td class="adj-vn">tốt bụng</td><td class="adj-para">They have <b>a heart of gold</b>.</td><td><span class="adj-syn">caring · thoughtful</span> · <span class="adj-ant">unkind</span></td></tr>
+            <tr><td><div class="adj-basic">Kind-hearted</div></td><td class="adj-vn">nhân hậu</td><td class="adj-para">They <b>genuinely care about everyone</b> around them.</td><td><span class="adj-syn">compassionate · big-hearted</span> · <span class="adj-ant">cold-hearted</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip-callout" style="margin-top:30px;">
+    <strong>🎯 Đêm trước ngày thi:</strong> mở tab này, đọc to mỗi mục 2 lần. Sáng hôm sau xem lại mục 06 (PMK) và 07 (tính từ) — không nhồi thêm template mới.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Aptis Speaking Study Guide · Tiến độ tự động lưu trong trình duyệt
+</footer>
+
+<script>
+/* ===== TAB SWITCHING ===== */
+const tabBtns = document.querySelectorAll('.tab-btn');
+const tabContents = document.querySelectorAll('.tab-content');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    tabBtns.forEach(b => b.classList.remove('active'));
+    tabContents.forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + target).classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    localStorage.setItem('aptis_currentTab', target);
+  });
+});
+
+/* Restore last tab */
+const savedTab = localStorage.getItem('aptis_currentTab');
+if(savedTab) {
+  const btn = document.querySelector(`.tab-btn[data-tab="${savedTab}"]`);
+  if(btn) btn.click();
+}
+
+/* ===== TIMER ===== */
+const timerDisplay = document.getElementById('timerDisplay');
+const timerStart = document.getElementById('timerStart');
+const timerReset = document.getElementById('timerReset');
+const presetBtns = document.querySelectorAll('.preset-btn');
+
+let timerSeconds = 30;
+let initialSeconds = 30;
+let timerInterval = null;
+let isRunning = false;
+
+function formatTime(s) {
+  const m = Math.floor(s/60);
+  const sec = s%60;
+  return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+function updateDisplay() {
+  timerDisplay.textContent = formatTime(timerSeconds);
+  timerDisplay.classList.remove('running','warn');
+  if(isRunning) timerDisplay.classList.add('running');
+  if(isRunning && timerSeconds <= 5 && timerSeconds > 0) timerDisplay.classList.add('warn');
+}
+
+function startTimer() {
+  if(isRunning) {
+    clearInterval(timerInterval);
+    isRunning = false;
+    timerStart.textContent = '▶';
+    updateDisplay();
+    return;
+  }
+  if(timerSeconds === 0) timerSeconds = initialSeconds;
+  isRunning = true;
+  timerStart.textContent = '⏸';
+  updateDisplay();
+  timerInterval = setInterval(() => {
+    timerSeconds--;
+    updateDisplay();
+    if(timerSeconds <= 0) {
+      clearInterval(timerInterval);
+      isRunning = false;
+      timerStart.textContent = '▶';
+      timerDisplay.classList.remove('running','warn');
+      // Soft beep
+      try {
+        const ctx = new (window.AudioContext||window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.frequency.value = 880;
+        gain.gain.setValueAtTime(0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.5);
+      } catch(e){}
+    }
+  }, 1000);
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  isRunning = false;
+  timerStart.textContent = '▶';
+  timerSeconds = initialSeconds;
+  updateDisplay();
+}
+
+timerStart.addEventListener('click', startTimer);
+timerReset.addEventListener('click', resetTimer);
+
+presetBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    presetBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    initialSeconds = parseInt(btn.dataset.sec);
+    timerSeconds = initialSeconds;
+    clearInterval(timerInterval);
+    isRunning = false;
+    timerStart.textContent = '▶';
+    updateDisplay();
+  });
+});
+
+// Default 30s active
+presetBtns[0].classList.add('active');
+updateDisplay();
+
+/* ===== TEMPLATE STEP REVEAL ===== */
+document.querySelectorAll('.ctrl-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const targetId = btn.dataset.target;
+    const container = document.getElementById(targetId);
+    if(!container) return;
+    const steps = container.querySelectorAll('.step');
+
+    if(btn.classList.contains('show-all')) {
+      steps.forEach(s => s.classList.remove('hidden'));
+    } else if(btn.classList.contains('hide-all')) {
+      steps.forEach(s => s.classList.add('hidden'));
+    } else if(btn.classList.contains('step-show')) {
+      // Show next hidden step
+      const hidden = container.querySelector('.step.hidden');
+      if(hidden) {
+        hidden.classList.remove('hidden');
+        hidden.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+    }
+  });
+});
+
+/* ===== SAMPLE TOGGLE ===== */
+document.querySelectorAll('.sample-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const content = btn.nextElementSibling;
+    btn.classList.toggle('open');
+    content.classList.toggle('open');
+  });
+});
+
+/* ===== PMK MINI TOGGLE ===== */
+document.querySelectorAll('.pmk-mini-header').forEach(header => {
+  header.addEventListener('click', () => {
+    const body = header.nextElementSibling;
+    header.classList.toggle('open');
+    body.classList.toggle('open');
+  });
+});
+
+/* ===== SUMMARY ACCORDION ===== */
+document.querySelectorAll('.summary-section-head').forEach(head => {
+  head.addEventListener('click', () => {
+    const body = head.nextElementSibling;
+    head.classList.toggle('open');
+    body.classList.toggle('open');
+  });
+});
+
+/* ===== STORY TABS ===== */
+document.querySelectorAll('.story-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = tab.dataset.story;
+    document.querySelectorAll('.story-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.story-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(target).classList.add('active');
+  });
+});
+
+/* ===== CHECKLIST PERSISTENCE ===== */
+document.querySelectorAll('.check-item input[type="checkbox"]').forEach(cb => {
+  const key = 'aptis_check_' + cb.id;
+  if(localStorage.getItem(key) === '1') cb.checked = true;
+  cb.addEventListener('change', () => {
+    localStorage.setItem(key, cb.checked ? '1' : '0');
+  });
+});
+
+/* ===== NOTES PERSISTENCE ===== */
+document.querySelectorAll('textarea[data-note]').forEach(ta => {
+  const key = 'aptis_note_' + ta.dataset.note;
+  const saved = localStorage.getItem(key);
+  if(saved) ta.value = saved;
+  ta.addEventListener('input', () => {
+    localStorage.setItem(key, ta.value);
+  });
+});
+</script>
+
+</body>
+</html>
